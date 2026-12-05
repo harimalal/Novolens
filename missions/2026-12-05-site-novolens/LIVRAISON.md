@@ -4,7 +4,7 @@
 | Fichier | Contenu | Où le trouver |
 |---|---|---|
 | L00 | Projet Remotion des 5 widgets animés + rendus | `motion/` et `site/media/` |
-| L01 | Landing NOVOLENS complète (copy + widgets + simulateur + formulaire + 404) | `site/` (branche claude/upbeat-bardeen-ihnmbc) |
+| `livrables/L01-site-novolens.md` | Landing NOVOLENS complète (copy + widgets + simulateur + formulaire + 404) | `site/` (branche claude/upbeat-bardeen-ihnmbc) |
 
 ## Décisions structurantes
 Voir `decisions.md` (charte V5, widgets vidéo Remotion, site statique, rien d'inventé).

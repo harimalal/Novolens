@@ -4,12 +4,13 @@ mission: site-novolens
 date: 2026-12-05
 mode: standard
 verdict: lancer sous condition
-verrouillé: non
+verrouillé: oui (2026-12-05)
+go: 2026-12-05 (Hari : « utilise la V5, améliore tous les widgets, Remotion + ffmpeg »)
 
 ## À retenir
 - Livrer la landing page NOVOLENS en une seule page avec les 10 sections du copywriting fourni, mot pour mot. Ajustements typographiques seulement.
 - Charte graphique : celle de l'artefact V5 (décision de Hari du 2026-12-05). Violet #4B39DD / #7656F5, jaune #FFD84D, encre #14102F, fond #FCFBFF, polices Inter + Newsreader italique + Caveat.
-- Widgets : ceux de la V5 (agenda Sans/Avec, parcours animé en 4 étapes, fil de RDV), plus deux ajouts redessinés dans la charte V5 : la fiche de compte-rendu de qualification (proposition B) et le simulateur de coût de prospection (proposition C).
+- Widgets : TOUS refaits en motion design haut de gamme (retour de Hari : propositions A/B/C et widgets V5 jugés « bas de gamme », entonnoir et cible à remplacer). Boucles vidéo produites avec Remotion, encodées avec ffmpeg (MP4 H.264 + WebM + poster), style « interface produit animée » adapté à NOVOLENS, dans la charte V5. Interactions légères en CSS/JS (simulateur, FAQ, offres).
 - Code : site statique HTML/CSS/JS sans build, dans `site/` du dépôt Novolens, photos de la V5 reprises.
 - MAESTRO fait seul : la construction, les contrôles (mobile, contraste, liens, console) et la page de prévisualisation privée.
 - Accord nécessaire : la mise en ligne publique et le lien de réservation réel.
@@ -29,7 +30,8 @@ Une landing page qui convertit des dirigeants de PME/ETI en réservations de dia
 ## Livrables
 | id | livrable | type | format et extension | langue | canal de livraison | grille d'audit |
 |---|---|---|---|---|---|---|
-| L01 | Landing page NOVOLENS | page web | site/index.html + style.css + app.js + img/ | français | dépôt Novolens (branche) + artefact privé de prévisualisation | grille page web de quality-gates.md |
+| L00 | Widgets motion (projet Remotion + rendus) | vidéo | motion/ (code Remotion) + site/media/*.mp4/.webm/.jpg | — | dépôt | grille vidéo de quality-gates.md (boucle propre, < 1,5 Mo, lisible à 390 px) |
+| L01 | Landing page NOVOLENS | page web | site/index.html + style.css + app.js + img/ + media/ (vidéos) | français | dépôt Novolens (branche) + artefact privé de prévisualisation | grille page web de quality-gates.md |
 
 Grille ad hoc : sans objet.
 
@@ -49,7 +51,7 @@ Grille ad hoc : sans objet.
 |---|---|---|---|---|
 | Charte | V5 de l'artefact | Décision de Hari | Directions B et C | oui, faible |
 | Structure | Une page, 10 sections dans l'ordre du copy | Le copy est écrit pour une landing ; ordre miroir puis solution imposé | Multipage V5 | oui, moyen |
-| Widget phare du hero | Fil de RDV de la semaine (V5) | Montre la promesse dès la première seconde | Simulateur dans le hero | oui, faible |
+| Widget phare du hero | Vidéo Remotion « agenda qui se remplit de RDV qualifiés + comptes-rendus » | Montre la promesse dès la première seconde | Simulateur dans le hero | oui, faible |
 | Simulateur | Placé juste avant le CTA final (section 10) | Il illustre la phrase « plus de 5 h/semaine pour moins de 5 RDV » | Dans le hero | oui, faible |
 | Fiche de qualification | Dans la section 3 (pilier 1) | C'est la preuve de « la qualification est écrite » | Absente | oui, faible |
 | Sections 7 et 8 | Emplacements visibles, étiquetés « à venir » | Consigne explicite du copy, aucune donnée inventée | Supprimer, inventer | oui |
@@ -87,3 +89,4 @@ Copywriting complet (10 sections et annexe ton), artefact V5 https://claude.ai/a
 
 ## Avenants
 Journal des changements de périmètre après verrouillage (ajoutés par `lock-brief.sh --avenant`).
+- 2026-12-05 : Widgets refaits en motion Remotion + ffmpeg à la demande de Hari (propositions jugées insuffisantes)

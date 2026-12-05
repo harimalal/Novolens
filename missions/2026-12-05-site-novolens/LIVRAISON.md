@@ -1,20 +1,16 @@
 # LIVRAISON — site-novolens
 
-Tous les livrables sont prêts à l'emploi : on les copie ou on les ouvre tels quels, sans retouche.
-
 ## Livrables
 | Fichier | Contenu | Où le trouver |
 |---|---|---|
-| `livrables/L01-<nom>.<ext>` | <une ligne> | <chemin du dépôt ou lien privé> |
+| L00 | Projet Remotion des 5 widgets animés + rendus | `motion/` et `site/media/` |
+| L01 | Landing NOVOLENS complète (copy + widgets + simulateur + formulaire + 404) | `site/` (branche claude/upbeat-bardeen-ihnmbc) |
 
 ## Décisions structurantes
-- <décision> — pourquoi — ce qui a été écarté — réversible : oui | non
+Voir `decisions.md` (charte V5, widgets vidéo Remotion, site statique, rien d'inventé).
 
-## À faire de ton côté (si besoin)
-- <action qui exige ton accord : publier, envoyer, payer, connecter…>
-
-## Temps réel
-Début : <horodatage> — fin : <horodatage> — durée : <mesurée>
-
-## Sources
-Voir `BENCHMARK.md` (hors livrables).
+## À faire de ton côté
+- Valider les 3 lignes de l'offre Croissance (copy source coupée).
+- Donner le lien de réservation (Calendly / Cal.com) et l'outil de réception du formulaire.
+- Fondateur : nom, années, parcours, photo. Témoignages et chiffres réels dès les premiers clients.
+- GO pour le déploiement public (Cloudflare Pages recommandé).

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVOLENS Dossier de cadrage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: bandeau titre, barre d'onglets collante, contenu en cartes avec sommaire d'onglet à droite. */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --ink:#13201f; --muted:#5a6b69; --line:#d9e0de;
+  --accent:#0a7a74; --accent-soft:#dff1ef; --warm:#c8532c; --warm-soft:#fbe9e2;
+  --good:#2f7d3a; --good-soft:#e4f2e5;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1716; --surface:#16211f; --ink:#e6efed; --muted:#9fb2af; --line:#2a3a37;
+    --accent:#4cc2b9; --accent-soft:#17332f; --warm:#f08a63; --warm-soft:#3a2219;
+    --good:#74c47f; --good-soft:#1a2f1d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1716; --surface:#16211f; --ink:#e6efed; --muted:#9fb2af; --line:#2a3a37;
+  --accent:#4cc2b9; --accent-soft:#17332f; --warm:#f08a63; --warm-soft:#3a2219;
+  --good:#74c47f; --good-soft:#1a2f1d; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.hero{padding:32px 0 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.wrap{max-width:1160px;margin:0 auto}
+.hero .wrap{padding:0 20px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:6px 0 10px;letter-spacing:-.01em}
+.hero h1 span{color:var(--accent)}
+.hero p{margin:0;max-width:62ch;color:var(--muted);font-size:17px}
+.promise{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:15px}
+
+.tabbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 20px;max-width:1160px;margin:0 auto;scrollbar-width:thin}
+.tab{flex:none;border:0;background:transparent;color:var(--muted);font:600 14px/1 var(--font-body);padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--accent-soft);color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#06201d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#06201d}}
+.tab .n{opacity:.7;margin-right:6px;font-variant-numeric:tabular-nums}
+
+main.wrap{padding:28px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:start}
+@media (max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.panel{display:none}
+.panel.active{display:block}
+.panel>header{margin-bottom:20px}
+.panel>header h2{font-size:clamp(26px,3.6vw,34px);line-height:1.12}
+.panel>header p{color:var(--muted);margin:8px 0 0;max-width:70ch}
+.panel h3{font-size:20px;margin:30px 0 12px;scroll-margin-top:76px}
+.panel h3:first-of-type{margin-top:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h4{font-family:var(--font-display);font-size:17px;margin:0 0 6px}
+.card p{margin:0;color:var(--muted)}
+.card ul,.card ol{margin:8px 0 0;padding-left:20px}
+.card li+li{margin-top:5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.stack{display:grid;gap:14px}
+.callout{border-radius:14px;padding:16px 20px;border:1px solid var(--accent);background:var(--accent-soft)}
+.callout.warn{border-color:var(--warm);background:var(--warm-soft)}
+.callout.ok{border-color:var(--good);background:var(--good-soft)}
+.callout strong{display:block;margin-bottom:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:8px}
+.tag.warm{background:var(--warm-soft);color:var(--warm)}
+.stat{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stat small{display:block;font:500 13px/1.4 var(--font-body);color:var(--muted);margin-top:4px}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);color:var(--ink);font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.hl{background:var(--good-soft);font-weight:600}
+blockquote{margin:0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--muted)}
+
+.sommaire{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.sommaire a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .15s,transform .15s}
+.sommaire a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.sommaire .num{font:700 13px var(--font-display);color:var(--accent);letter-spacing:.06em}
+.sommaire b{display:block;font-family:var(--font-display);font-size:18px;margin:4px 0}
+.sommaire span.d{color:var(--muted);font-size:14px}
+
+.side{position:sticky;top:76px;font-size:14px}
+.side h5{margin:0 0 8px;font:600 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.side ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.side a{display:block;padding:5px 12px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.side a:hover,.side a.on{color:var(--accent);border-left-color:var(--accent)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px}
+.pager button{font:600 14px var(--font-body);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.pager button:hover{border-color:var(--accent);color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sommaire a{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Dossier de cadrage · décembre 2026</div>
+  <h1>NOVOLENS, la prospection B2B dont on <span>vérifie la valeur</span></h1>
+  <p>Marché, concurrence, offre, tarifs et profil client idéal pour lancer une agence de prospection externalisée sur le marché français.</p>
+  <span class="promise">Des rendez-vous qualifiés, pas des créneaux remplis.</span>
+</div></header>
+
+<nav class="tabbar" aria-label="Sections du dossier"><div class="tabs" role="tablist" id="tabs"></div></nav>
+
+<main class="wrap">
+<div id="panels">
+
+<!-- 0 SOMMAIRE -->
+<section class="panel" id="p-sommaire" data-title="Sommaire" data-n="0">
+  <header><h2>Sommaire</h2><p>Neuf parties, du marché à la carte d'identité du client idéal. Cliquez sur une carte pour ouvrir l'onglet.</p></header>
+  <div class="sommaire" id="sommaire"></div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><div class="stat">~500 M€<small>Marché français de l'externalisation commerciale</small></div></div>
+    <div class="card"><div class="stat">~200<small>Agences spécialisées en prospection B2B</small></div></div>
+    <div class="card"><div class="stat">1 sur 2 ou 3<small>Cabinets qui changent de prestataire après 6 à 12 mois</small></div></div>
+    <div class="card"><div class="stat">15 h pour 3 RDV<small>Temps de prospection hebdomadaire d'un dirigeant</small></div></div>
+  </div>
+</section>
+
+<!-- 1 MARCHE -->
+<section class="panel" id="p-marche" data-title="Marché" data-desc="Un secteur à deux vitesses, entre promesse marketing et réalité opérationnelle.">
+  <header><h2>Synthèse du marché</h2><p>Près de 200 agences, des promesses similaires, des réalités très contrastées. Le piège à éviter : l'agence généraliste « qui fait du RDV ».</p></header>
+  <h3>Un marché qui progresse</h3>
+  <div class="grid">
+    <div class="card"><div class="stat">~500 M€<small>Poids de l'externalisation commerciale en France, en croissance</small></div></div>
+    <div class="card"><h4>Tendance de fond</h4><p>Les entreprises externalisent de plus en plus 100 % de leur prospection, sur des missions pérennes, là où elles cherchaient un simple renfort ponctuel.</p></div>
+  </div>
+  <h3>Une crise de confiance</h3>
+  <div class="card">
+    <p>La promesse est partout la même (« nous générons vos rendez-vous qualifiés »), mais 1 cabinet sur 2 ou 3 change de prestataire après 6 à 12 mois, et rapatrie parfois l'activité en interne.</p>
+    <ul>
+      <li>Rendez-vous « volés » : créneau accepté sans besoin réel.</li>
+      <li>No-show élevé.</li>
+      <li>Prestataires qui disparaissent sur les cibles difficiles.</li>
+      <li>Frais de setup facturés avant tout résultat.</li>
+    </ul>
+  </div>
+  <h3>L'opportunité</h3>
+  <div class="callout"><strong>L'écart entre la promesse et la réalité</strong>Le marché n'a pas besoin d'une agence de plus qui « fait du volume ». Il a besoin d'un partenaire dont la qualification est vérifiable et dont le modèle économique n'incite pas à la médiocrité.</div>
+</section>
+
+<!-- 2 CONCURRENCE -->
+<section class="panel" id="p-concurrence" data-title="Concurrence" data-desc="Trois modèles de facturation, trois pièges à éviter.">
+  <header><h2>Analyse concurrentielle</h2><p>Trois modèles de facturation, chacun avec ses acteurs et ses dérives. Tous vendent des rendez-vous ; aucun ne vend un pipeline dont la qualité se vérifie après coup.</p></header>
+  <h3>Les trois modèles</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Modèle</th><th>Fourchette 2026 (HT)</th><th>Acteurs représentatifs</th><th>Dérive principale</th></tr></thead>
+    <tbody>
+      <tr><td>Forfait mensuel</td><td>1 500 € à 10 000 €/mois</td><td>Seventic (dès 3 000 €), Lalaleads (dès 1 500 € full digital)</td><td>Périmètre flou : deux forfaits au même prix ne livrent pas le même travail</td></tr>
+      <tr><td>Paiement au RDV</td><td>200 € à 600 €/RDV (PME/ETI) ; jusqu'à 1 200 € (grands comptes)</td><td>Lumo-data (dès 100 €), Oliverlist (100 % perf.)</td><td>RDV pris pour être facturés, no-show élevé, abandon des cibles difficiles</td></tr>
+      <tr><td>Hybride (fixe + variable)</td><td>Fixe bas + 100 € à 300 €/RDV</td><td>Growth Prospect (1 390 €/mois + 120 €/RDV honoré)</td><td>Reproduit à dose réduite les dérives du paiement au RDV</td></tr>
+    </tbody></table></div>
+  <h3>Les concurrents à surveiller</h3>
+  <div class="grid">
+    <div class="card"><span class="tag">Forfait</span><h4>Seventic</h4><p>Entrée à 3 000 €/mois, discours sur le sérieux et la transparence tarifaire. Concurrent crédible sur le segment PME/ETI.</p></div>
+    <div class="card"><span class="tag">Multicanal</span><h4>Lalaleads</h4><p>Fort sur l'outbound (email, LinkedIn, téléphone), entrée à 1 500 €/mois. Cible ceux qui veulent déléguer toute la chaîne.</p></div>
+    <div class="card"><span class="tag warm">Low cost</span><h4>Lumo-data</h4><p>Casse les prix au RDV (dès 100 €). Attire les clients en quête de volume, avec les risques de qualité associés.</p></div>
+    <div class="card"><span class="tag warm">Freelances</span><h4>JobPhoning et plateformes</h4><p>Marketplace de téléopérateurs indépendants. Grignotent le bas de marché sans la robustesse d'une agence structurée.</p></div>
+    <div class="card"><span class="tag">Établis</span><h4>Acceor, Captain Prospect, LeadActiv, Oliverlist</h4><p>Souvent cités dans les comparatifs, du forfait classique au premium.</p></div>
+  </div>
+</section>
+
+<!-- 3 POSITIONNEMENT -->
+<section class="panel" id="p-positionnement" data-title="Positionnement" data-desc="Le RDV dont vous pouvez vérifier la valeur.">
+  <header><h2>Positionnement recommandé</h2><p>Ne pas concurrencer sur le prix ou le volume : assumer la qualification et la rendre transparente.</p></header>
+  <div class="callout"><strong>« Le RDV dont vous pouvez vérifier la valeur »</strong>Promesse centrale : « Des rendez-vous qualifiés, pas des créneaux remplis. »</div>
+  <h3>Quatre engagements</h3>
+  <div class="grid">
+    <div class="card"><h4>1. Définition contractuelle</h4><p>Un « RDV qualifié » écrit au contrat : besoin identifié, échéance connue, rôle du contact dans la décision vérifié, compte-rendu de qualification partagé sous 24 h.</p></div>
+    <div class="card"><h4>2. Modèle hybride</h4><p>Un forfait de base pour le ciblage, la rédaction et la relance (pour ne pas « vendre du vide »), plus une prime au RDV honoré, pas seulement « pris ».</p></div>
+    <div class="card"><h4>3. Spécialisation sectorielle</h4><p>Une ou deux verticales (SaaS B2B, cabinets de conseil, industrie) pour devenir la référence sur ces niches.</p></div>
+    <div class="card"><h4>4. Transparence sur les limites</h4><p>Pas de volume à bas coût, pas de cibles hors ICP, pas de RDV non qualifiés. Cette honnêteté est un argument face à un marché échaudé.</p></div>
+  </div>
+</section>
+
+<!-- 4 OFFRE -->
+<section class="panel" id="p-offre" data-title="Offre et tarifs" data-desc="Trois formules, grille de prix et projection de CA par client.">
+  <header><h2>Offre, tarifs et projection de CA</h2><p>Deux ou trois formules packagées avec des prix d'appel clairs, sans « sur devis » systématique.</p></header>
+  <h3>Les trois formules</h3>
+  <div class="grid">
+    <div class="card"><span class="tag">1 mois</span><h4>Pilote</h4><div class="stat">1 900 € HT<small>2 400 € avec email</small></div><ul><li>Test de collaboration</li><li>1 canal, ICP restreint</li><li>Objectif : 4 à 6 RDV qualifiés</li></ul></div>
+    <div class="card"><span class="tag">3 mois</span><h4>Croissance</h4><div class="stat">2 900 € HT/mois<small>+ 150 € par RDV honoré</small></div><ul><li>PME et scale-ups</li><li>Multicanal : téléphone, LinkedIn, email</li><li>8 à 12 RDV/mois, account review hebdo</li></ul></div>
+    <div class="card"><span class="tag">6 mois et plus</span><h4>Sur-mesure</h4><div class="stat">dès 4 500 € HT/mois<small>Forfait fixe</small></div><ul><li>ETI et cibles complexes</li><li>ICP étendu, multi-contacts</li><li>Reporting avancé, intégration CRM</li></ul></div>
+  </div>
+  <h3>Points d'attention tarifaires</h3>
+  <div class="stack">
+    <div class="card"><ul>
+      <li>Le marché accepte des prix d'entrée dès 1 500 €/mois en full digital, mais les missions sérieuses démarrent souvent à 3 000 €/mois. Un prix trop bas signale un manque de qualité.</li>
+      <li>200 à 350 € par RDV est la référence la plus citée pour une cible PME. En hybride, une prime de 100 à 150 € par RDV honoré est cohérente et évite les dérives du 100 % variable.</li>
+    </ul></div>
+    <div class="callout warn"><strong>Pas de frais de setup avant résultat</strong>C'est l'une des « fausses bonnes affaires » dénoncées sur le marché. La mise en place est intégrée au forfait du premier mois.</div>
+  </div>
+  <h3>Hypothèses de projection</h3>
+  <div class="card"><ul>
+    <li>Pilote : 1 900 € HT, one-shot, adapté à 3 à 5 RDV (au-delà, basculer sur Croissance).</li>
+    <li>Croissance : 2 900 € HT/mois + 150 €/RDV honoré.</li>
+    <li>Sur-mesure : 4 500 € HT/mois « à partir de », considéré ici comme un forfait fixe incluant jusqu'à 15 RDV ; au-delà, devis.</li>
+    <li>Projection en 100 % RDV honorés. Avec 20 % de no-show, le variable baisse.</li>
+  </ul></div>
+  <h3>Projection mensuelle par client</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Forfait</th><th>3 RDV/mois</th><th>5 RDV/mois</th><th>10 RDV/mois</th><th>15 RDV/mois</th></tr></thead>
+    <tbody>
+      <tr><td>Pilote</td><td>1 900 € → 633 €/RDV</td><td>1 900 € → 380 €/RDV</td><td>Non adapté</td><td>Non adapté</td></tr>
+      <tr><td>Croissance</td><td>3 350 € → 1 117 €/RDV</td><td>3 650 € → 730 €/RDV</td><td class="hl">4 400 € → 440 €/RDV</td><td>5 150 € → 343 €/RDV</td></tr>
+      <tr><td>Sur-mesure</td><td>4 500 € → 1 500 €/RDV</td><td>4 500 € → 900 €/RDV</td><td>4 500 € → 450 €/RDV</td><td class="hl">4 500 € → 300 €/RDV</td></tr>
+    </tbody></table></div>
+  <p class="note">CA mensuel HT facturé par NOVOLENS, puis coût par RDV pour le client. Cases vertes : meilleur rapport du volume.</p>
+  <h3>Projection annuelle sur 12 mois</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Forfait</th><th>3 RDV/mois</th><th>5 RDV/mois</th><th>10 RDV/mois</th><th>15 RDV/mois</th></tr></thead>
+    <tbody>
+      <tr><td>Pilote</td><td>1 900 € one-shot</td><td>1 900 € one-shot</td><td>—</td><td>—</td></tr>
+      <tr><td>Croissance</td><td>40 200 €</td><td>43 800 €</td><td>52 800 €</td><td>61 800 €</td></tr>
+      <tr><td>Sur-mesure</td><td>54 000 €</td><td>54 000 €</td><td>54 000 €</td><td>54 000 €</td></tr>
+    </tbody></table></div>
+  <h3>Lecture stratégique</h3>
+  <div class="grid">
+    <div class="card"><h4>3 RDV/mois</h4><p>Seul le Pilote est cohérent. Croissance et Sur-mesure sont trop chers au RDV pour un client PME.</p></div>
+    <div class="card"><h4>5 RDV/mois</h4><p>Le Pilote reste le bon produit de test. Croissance n'est défendable que si le panier moyen du client est élevé.</p></div>
+    <div class="card"><h4>10 RDV/mois</h4><p>Sweet spot de Croissance à 440 €/RDV. Le Sur-mesure est moins compétitif, sauf cible complexe.</p></div>
+    <div class="card"><h4>15 RDV/mois</h4><p>Le Sur-mesure devient le plus efficace à 300 €/RDV ; Croissance reste viable à 343 €/RDV.</p></div>
+  </div>
+  <div class="callout warn" style="margin-top:14px"><strong>Règle commerciale</strong>Ne jamais vendre le Pilote au-delà de 5 à 6 RDV. Au-delà, passer sur Croissance ou Sur-mesure pour protéger la marge et la qualité.</div>
+  <h3>Point de vigilance rentabilité</h3>
+  <div class="card">
+    <p>Avec un coût chargé SDR + outils + data estimé à 3 500 à 4 500 €/mois, un SDR gère raisonnablement 2 à 3 clients Croissance à 10 RDV, ou 1 à 2 clients Sur-mesure à 15 RDV. La marge se construit sur la répétition de clients Croissance à 10 à 12 RDV, pas sur des Pilotes à répétition ni des volumes à 3 RDV.</p>
+  </div>
+</section>
+
+<!-- 5 ICP -->
+<section class="panel" id="p-icp" data-title="ICP" data-desc="Qui cibler : firmographie, persona, déclencheurs.">
+  <header><h2>Profil client idéal (ICP)</h2><p>L'ICP se définit par la capacité du client à valoriser un RDV qualifié, pas seulement par sa taille.</p></header>
+  <h3>Deux cibles</h3>
+  <div class="grid">
+    <div class="card"><span class="tag">Cœur de cible</span><h4>PME et scale-ups B2B, 20 à 250 salariés</h4><p>Cœur à 30–150 salariés. SaaS B2B, services aux entreprises (conseil, agences, ESN), industrie spécialisée.</p><ul><li><b>Déclencheur :</b> levée de fonds, premier commercial, nouvelle offre, objectif de croissance.</li><li><b>Douleur :</b> le dirigeant prospecte « entre deux réunions », sans méthode, et a déjà été déçu par une agence low-cost.</li><li><b>Pourquoi ça matche :</b> cycle court à moyen, décideur accessible, besoin de régularité, sensibilité à la transparence.</li></ul></div>
+    <div class="card"><span class="tag">Cible secondaire</span><h4>ETI avec cible de niche</h4><p>Industrie, logiciel, services techniques.</p><ul><li><b>Douleur :</b> les commerciaux internes n'ont pas le temps de prospecter des cibles difficiles (DSI, directions techniques) ; les agences généralistes échouent.</li><li><b>Pourquoi ça matche :</b> panier moyen élevé, donc tarif premium et approche sur-mesure.</li></ul></div>
+  </div>
+  <p class="note">Les PME hors microentreprises sont environ 174 614 en France (Insee, 2023). Sous 20 salariés, budget et maturité commerciale souvent insuffisants ; au-dessus de 250, processus d'achat trop lourds pour une agence naissante.</p>
+  <h3>Secteurs prioritaires</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Secteur</th><th>Pourquoi il matche</th><th>Signal de besoin</th></tr></thead>
+    <tbody>
+      <tr><td>SaaS / éditeurs de logiciels</td><td>Cycle de vente maîtrisé, valeur de contrat élevée, habitude de l'outbound</td><td>Levée de fonds, lancement de nouvelle feature</td></tr>
+      <tr><td>Services aux entreprises, conseil, ESN</td><td>Besoin permanent de nouveaux clients, décideur accessible</td><td>Recrutement d'un premier commercial, objectif de croissance</td></tr>
+      <tr><td>Industrie spécialisée, manufacturing</td><td>Cibles de niche difficiles à atteindre en interne, panier moyen élevé</td><td>Volonté de digitaliser la prospection sur des cibles techniques</td></tr>
+    </tbody></table></div>
+  <h3>Localisation</h3>
+  <div class="card"><p>France métropolitaine, avec concentration sur les métropoles (Paris, Lyon, Nantes, Bordeaux, Lille, Toulouse), où se trouvent la majorité des sièges de PME B2B et de scale-ups. La région permet de capter des PME industrielles hors Île-de-France, moins sollicitées par les agences parisiennes.</p></div>
+  <h3>Buyer persona</h3>
+  <div class="card"><p>CEO, fondateur ou directeur commercial (souvent le premier commercial) d'une PME B2B qui a une offre claire mais un pipeline insuffisant, et qui valorise le temps plus que le coût unitaire du RDV.</p>
+  <div class="grid" style="margin-top:12px">
+    <div><div class="stat">30–49 ans<small>Près des deux tiers des dirigeants de PME ; moyenne de 47 ans</small></div></div>
+    <div><div class="stat">&gt; bac<small>Plus des deux tiers ont un niveau supérieur au baccalauréat</small></div></div>
+    <div><div class="stat">80 %<small>N'ont jamais vraiment lâché la casquette de vendeur</small></div></div>
+  </div>
+  <p class="note">Genre : majoritairement masculin, mixité en progrès.</p></div>
+</section>
+
+<!-- 6 STATS -->
+<section class="panel" id="p-stats" data-title="Chiffres et études" data-desc="Les arguments de vente chiffrés et leurs sources.">
+  <header><h2>Statistiques clés et études</h2><p>Chiffres tels que fournis dans l'analyse de marché. Les sources sont celles qu'elle cite, non revérifiées ici.</p></header>
+  <h3>Chiffres marquants</h3>
+  <div class="grid">
+    <div class="card"><div class="stat">15 h<small>par semaine de prospection pour 3 RDV, soit 5 h par RDV</small></div></div>
+    <div class="card"><div class="stat">2,53 %<small>de succès en appel à froid en 2025, contre 4,82 % un an plus tôt</small></div></div>
+    <div class="card"><div class="stat">5,8 %<small>de réponse au cold email, contre 6,8 % deux ans plus tôt</small></div></div>
+    <div class="card"><div class="stat">6 à 10<small>décideurs impliqués couramment dans un achat B2B</small></div></div>
+    <div class="card"><div class="stat">&lt; 37 %<small>d'usage quotidien du CRM, pour 64 à 70 % de PME équipées</small></div></div>
+    <div class="card"><div class="stat">40–60 %<small>du temps d'équipe sur des tâches répétitives sans revenu direct</small></div></div>
+  </div>
+  <h3>Détail et implication</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Indicateur</th><th>Chiffre</th><th>Implication pour NOVOLENS</th></tr></thead>
+    <tbody>
+      <tr><td>Temps de prospection du dirigeant</td><td>15 h/semaine pour 3 RDV (5 h par RDV)</td><td>Le dirigeant « paie » chaque RDV au prix fort en temps stratégique</td></tr>
+      <tr><td>Succès d'un appel à froid</td><td>2,53 % en 2025 (4,82 % un an plus tôt)</td><td>Sans méthode ni volume, le dirigeant échoue</td></tr>
+      <tr><td>Réponse au cold email</td><td>5,8 % (6,8 % deux ans plus tôt)</td><td>L'expertise d'exécution devient critique</td></tr>
+      <tr><td>Décideurs dans un achat B2B</td><td>6 à 10 couramment</td><td>Le dirigeant seul ne cartographie pas un comité d'achat</td></tr>
+      <tr><td>Entreprises convertissant moins de 50 % de leurs leads</td><td>La majorité</td><td>Le problème est aussi la qualification</td></tr>
+      <tr><td>Freins principaux</td><td>Manque de volume, faible qualification, exploitation des données</td><td>Les trois douleurs que NOVOLENS adresse</td></tr>
+      <tr><td>Adoption du CRM en PME</td><td>64 % (Bitrix24) / 70 % (Ringover)</td><td>L'outil est là, mal exploité</td></tr>
+      <tr><td>Usage quotidien du CRM</td><td>Moins de 37 %</td><td>Perçu comme une contrainte administrative</td></tr>
+      <tr><td>Tâches répétitives sans revenu</td><td>40 à 60 % du temps des équipes</td><td>Part massive du temps commercial gaspillée</td></tr>
+      <tr><td>Dirigeants en mauvaise santé mentale</td><td>1 sur 3 en 2025 ; 82 % déclarent au moins un trouble</td><td>L'irrégularité du CA alimente l'angoisse</td></tr>
+    </tbody></table></div>
+  <h3>Études à mobiliser dans le discours</h3>
+  <div class="callout"><strong>Pas besoin de les citer à chaque prospect</strong>Elles fondent la crédibilité : « votre situation n'est pas un échec personnel, c'est un problème structurel du marché ».</div>
+  <div class="tablewrap" style="margin-top:14px"><table>
+    <thead><tr><th>Étude</th><th>Ce qu'elle prouve</th><th>Usage commercial</th></tr></thead>
+    <tbody>
+      <tr><td>OpinionWay pour American Express (journée type des dirigeants de TPE)</td><td>La prospection est en tête des tâches pour lesquelles les dirigeants manquent de temps</td><td>« Premier poste de frustration des dirigeants. »</td></tr>
+      <tr><td>Baromètre DataProspects 2026</td><td>Rendement de la prospection en baisse (2,53 % ; 5,8 %)</td><td>« Le marché s'est durci : il faut une exécution experte. »</td></tr>
+      <tr><td>Baromètre du lead BtoB 2025 (Companeo)</td><td>Freins : volume, qualification, exploitation des données</td><td>« Ce sont les trois points que NOVOLENS adresse. »</td></tr>
+      <tr><td>Ringover / Digitiz sur le CRM</td><td>70 % d'équipement, moins de 37 % d'usage quotidien</td><td>« Vous avez l'outil, pas le process. »</td></tr>
+      <tr><td>Fondation MMA Entrepreneurs du Futur / Bpifrance Le Lab (2025)</td><td>82 % de troubles déclarés ; 1 dirigeant sur 3 en mauvaise santé mentale</td><td>« La prospection irrégulière est aussi une charge mentale. »</td></tr>
+      <tr><td>Bitrix24 sur les tâches répétitives</td><td>40 à 60 % du temps sur des actions sans revenu direct</td><td>« Externaliser, c'est récupérer ce temps. »</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 7 BESOINS -->
+<section class="panel" id="p-besoins" data-title="Besoins et douleurs" data-desc="Besoins, peurs, douleurs et verbatims du client.">
+  <header><h2>Besoins, peurs, douleurs et verbatims</h2><p>Le client n'achète pas des « rendez-vous » : il achète la résolution d'un problème de croissance.</p></header>
+  <h3>Besoins fondamentaux</h3>
+  <div class="grid">
+    <div class="card"><h4>Récupérer du temps stratégique</h4><p>Arrêter de passer 15 h par semaine à prospecter pour 3 RDV.</p></div>
+    <div class="card"><h4>Installer la régularité</h4><p>Un flux prévisible de conversations qualifiées, pas un pipeline en dents de scie.</p></div>
+    <div class="card"><h4>Accéder aux cibles difficiles</h4><p>Des décideurs sur-sollicités, derrière filtres anti-spam et messageries.</p></div>
+    <div class="card"><h4>Une qualification fiable</h4><p>Pas du volume : le client a déjà été échaudé par des RDV « volés » ou des no-shows.</p></div>
+    <div class="card"><h4>Externaliser une compétence</h4><p>Pas seulement une tâche, sans perdre le contrôle sur la qualité.</p></div>
+  </div>
+  <h3>Peurs</h3>
+  <div class="card"><ul>
+    <li><b>Déranger et entendre « non » :</b> premier frein à la prospection chez les dirigeants de TPE-PME.</li>
+    <li><b>Se faire « avoir » par une agence :</b> méfiance structurelle.</li>
+    <li><b>Perdre le contrôle</b> de la relation client et abîmer son image de marque.</li>
+    <li><b>« Personne ne vendra mieux que moi » :</b> croyance tenace des fondateurs.</li>
+    <li><b>Le coût irrécupérable :</b> investir 1 500 € ou 3 000 € sans garantie est anxiogène pour une trésorerie serrée.</li>
+  </ul></div>
+  <h3>Douleurs opérationnelles</h3>
+  <div class="grid">
+    <div class="card"><span class="tag warm">Temps</span><p>« Je fais du commercial au lieu de faire mon métier. »</p></div>
+    <div class="card"><span class="tag warm">Irrégularité</span><p>Des mois de vaches grasses puis de panique, avec une angoisse permanente sur le CA.</p></div>
+    <div class="card"><span class="tag warm">Sur-sollicitation</span><p>2,53 % de succès en appel à froid : l'impression de « tirer dans le vide ».</p></div>
+    <div class="card"><span class="tag warm">CRM mal exploité</span><p>64 à 70 % d'équipement, moins de 37 % d'usage ; données sales, relances oubliées.</p></div>
+    <div class="card"><span class="tag warm">Solitude</span><p>68 % seulement des dirigeants de TPE-PME se jugent en bonne santé mentale ; la surcharge de travail en est la première cause (48 %).</p></div>
+    <div class="card"><span class="tag warm">Qualification</span><p>« On me ramène des rendez-vous, mais ce ne sont pas des acheteurs. »</p></div>
+  </div>
+  <h3>Verbatims</h3>
+  <p class="note" style="margin:0 0 12px">Reconstitués à partir d'études et de podcasts spécialisés, pour guider les accroches et le discours.</p>
+  <div class="stack">
+    <blockquote>« Je sais que je devrais prospecter, mais entre les clients à servir et les urgences, je remets toujours à lundi. Et lundi, il y a une autre urgence. »<cite>Irrégularité, culpabilité</cite></blockquote>
+    <blockquote>« J'ai déjà essayé une agence. Ils m'ont ramené des rendez-vous, mais la moitié ne savait même pas pourquoi ils venaient. J'ai perdu mon temps et mon argent. »<cite>Peur de se faire avoir, mauvaise qualification</cite></blockquote>
+    <blockquote>« Je ne veux pas déranger. Si je tombe sur la messagerie, c'est OK, mais si quelqu'un décroche et me dit non, ça me bloque pour la journée. »<cite>Peur du rejet</cite></blockquote>
+    <blockquote>« Personne ne connaît mon offre mieux que moi. Comment je peux confier ça à quelqu'un qui ne l'a jamais vendue ? »<cite>Croyance du fondateur, perte de contrôle</cite></blockquote>
+    <blockquote>« Mon CRM, c'est un cimetière. Je paie un abonnement, mais je n'y mets rien dedans. »<cite>Outil mal exploité</cite></blockquote>
+    <blockquote>« Ce que je veux, ce n'est pas 20 rendez-vous par mois. C'est 5 rendez-vous avec des gens qui ont un vrai besoin et un budget. »<cite>Qualité plutôt que volume</cite></blockquote>
+  </div>
+</section>
+
+<!-- 8 ANTI ICP -->
+<section class="panel" id="p-exclusion" data-title="Délégation et exclusion" data-desc="Tâches évitées, anti-ICP, facteurs clés de succès.">
+  <header><h2>Tâches évitées, anti-ICP et facteurs de succès</h2><p>Ce que le client veut déléguer, à qui ne pas vendre, et ce qui fera réussir le lancement.</p></header>
+  <h3>Ce que le client veut déléguer</h3>
+  <div class="grid">
+    <div class="card"><ul>
+      <li>Recherche de contacts et enrichissement des données</li>
+      <li>Rédaction et envoi des messages (email, LinkedIn, scripts d'appel)</li>
+      <li>Relance des prospects, sans être insistant</li>
+      <li>Gestion des objections</li>
+    </ul></div>
+    <div class="card"><ul>
+      <li>Tenue du CRM et mise à jour des statuts</li>
+      <li>Planification des RDV, no-shows, confirmations</li>
+      <li>Recherche d'informations avant un rendez-vous</li>
+      <li>Reporting commercial et tableaux de bord</li>
+    </ul></div>
+  </div>
+  <div class="callout ok" style="margin-top:14px"><strong>Ce que le client garde</strong>Le rendez-vous lui-même, la relation avec le prospect et la décision commerciale. « Nous faisons le sale boulot, vous gardez la partie noble. »</div>
+  <h3>Anti-ICP : à qui ne pas vendre</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critère d'exclusion</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td>TPE de moins de 10 salariés, offres à moins de 500 €</td><td>Le coût d'acquisition dépasse la valeur du contrat ; le budget n'est pas là</td></tr>
+      <tr><td>Grands groupes et ETI de plus de 250 salariés</td><td>Cycles longs, multiples décideurs, besoin de références que NOVOLENS n'a pas encore</td></tr>
+      <tr><td>Entreprises sans processus commercial</td><td>Le client attribuera l'échec à NOVOLENS, même si le RDV était bon</td></tr>
+      <tr><td>Secteurs réglementés ou cibles publiques</td><td>Cycles imprévisibles, critères de conformité pouvant bloquer la prospection</td></tr>
+      <tr><td>Entreprises en difficulté financière</td><td>Risque d'impayé élevé</td></tr>
+      <tr><td>Clients en conflit avec une autre agence ou aux attentes irréalistes</td><td>« 50 RDV/mois pour 500 € » : terrain miné, relation conflictuelle dès le premier mois</td></tr>
+      <tr><td>Concurrents directs de NOVOLENS</td><td>Exclusion évidente, souvent oubliée</td></tr>
+    </tbody></table></div>
+  <h3>Facteurs clés de succès du lancement</h3>
+  <div class="grid">
+    <div class="card"><span class="tag">1</span><h4>Construire la preuve avant de vendre</h4><p>2 ou 3 missions pilotes, même à prix réduit, avec des clients « bêta » : témoignages chiffrés (RDV honorés, conversion en opportunité).</p></div>
+    <div class="card"><span class="tag">2</span><h4>Se spécialiser sur une verticale</h4><p>Premier critère de choix d'une agence : « nous connaissons vos acheteurs, leurs objections, leurs cycles ».</p></div>
+    <div class="card"><span class="tag">3</span><h4>Transparence opérationnelle</h4><p>Un espace client partagé, même simple (Notion ou Airtable) : statut des comptes, comptes-rendus de qualification, prochaines actions.</p></div>
+    <div class="card"><span class="tag">4</span><h4>Maîtriser le coût interne</h4><p>Pour tenir avec un fixe de 2 900 €/mois : automatiser la donnée (Apollo, Cognism, Dropcontact), standardiser les séquences, garder un appel de qualification humain avant de poser le RDV.</p></div>
+    <div class="card"><span class="tag">5</span><h4>Anticiper la saisonnalité</h4><p>Disponibilité des décideurs variable (été, fin d'année) : offres « pilote » sur les périodes creuses, délais de montée en charge annoncés.</p></div>
+  </div>
+</section>
+
+<!-- 9 CARTE -->
+<section class="panel" id="p-carte" data-title="Carte d'identité" data-desc="L'ICP en une page.">
+  <header><h2>Carte d'identité de l'ICP</h2><p>Le profil client idéal de NOVOLENS en une page.</p></header>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Dimension</th><th>Définition</th></tr></thead>
+    <tbody>
+      <tr><td>Qui</td><td>CEO, fondateur ou directeur commercial d'une PME B2B de 20 à 250 salariés, basée en France, dans le SaaS, le conseil, les services aux entreprises ou l'industrie spécialisée</td></tr>
+      <tr><td>Profil</td><td>30–49 ans, diplômé du supérieur, 80 % encore impliqué dans la vente, débordé, seul à porter le commercial</td></tr>
+      <tr><td>Douleur n°1</td><td>Manque de temps pour prospecter régulièrement ; pipeline en dents de scie</td></tr>
+      <tr><td>Douleur n°2</td><td>Peur du rejet et de « déranger » ; ne sait pas quoi dire au téléphone</td></tr>
+      <tr><td>Douleur n°3</td><td>A déjà été déçu par une agence (RDV non qualifiés, no-shows)</td></tr>
+      <tr><td>Désir profond</td><td>Récupérer du temps stratégique et un flux prévisible de RDV réellement qualifiés, sans perdre le contrôle de sa relation client</td></tr>
+      <tr><td>Déclencheur d'achat</td><td>Levée de fonds, lancement d'une offre, recrutement d'un premier commercial, ou épuisement de « faire tout seul »</td></tr>
+      <tr><td>Anti-ICP</td><td>TPE de moins de 10 salariés sans budget, grands comptes, entreprises sans process commercial, secteurs publics ou réglementés, entreprises en difficulté financière</td></tr>
+    </tbody></table></div>
+  <h3>Accroche de prospection</h3>
+  <div class="callout"><strong>La question à poser</strong>Ne pas demander « voulez-vous externaliser votre prospection ? » mais : « Combien d'heures par semaine passez-vous à prospecter, et combien de RDV qualifiés cela vous rapporte-t-il ? » La réponse, documentée par les études (15 h pour 3 RDV), est le meilleur argument de vente.</div>
+</section>
+
+</div>
+
+<aside class="side" aria-label="Dans cet onglet"><h5>Dans cet onglet</h5><ul id="side"></ul></aside>
+</main>
+
+<script>
+(function(){
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var tabs=document.getElementById('tabs'), side=document.getElementById('side'), som=document.getElementById('sommaire');
+  var ids=panels.map(function(p){return p.id.replace('p-','')});
+  function slug(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  panels.forEach(function(p,i){
+    var id=ids[i];
+    var b=document.createElement('button');
+    b.className='tab';b.setAttribute('role','tab');b.id='t-'+id;b.setAttribute('aria-controls',p.id);
+    b.innerHTML=(i?'<span class="n">'+i+'</span>':'')+p.dataset.title;
+    b.addEventListener('click',function(){show(id,true)});
+    tabs.appendChild(b);
+    p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t-'+id);
+    [].forEach.call(p.querySelectorAll('h3'),function(h){h.id=id+'-'+slug(h.textContent)});
+    if(i){
+      var a=document.createElement('a');a.href='#'+id;
+      a.innerHTML='<span class="num">PARTIE '+String(i).padStart(2,'0')+'</span><b>'+p.querySelector('h2').textContent+'</b><span class="d">'+(p.dataset.desc||'')+'</span>';
+      a.addEventListener('click',function(e){e.preventDefault();show(id,true)});
+      som.appendChild(a);
+    }
+    if(i>0){
+      var pg=document.createElement('div');pg.className='pager';
+      var prev=document.createElement('button'),next=document.createElement('button');
+      prev.textContent='← '+panels[i-1].dataset.title;prev.addEventListener('click',function(){show(ids[i-1],true)});
+      pg.appendChild(prev);
+      if(i<panels.length-1){next.textContent=panels[i+1].dataset.title+' →';next.addEventListener('click',function(){show(ids[i+1],true)});pg.appendChild(next)}
+      p.appendChild(pg);
+    }
+  });
+  function show(id,push){
+    if(ids.indexOf(id)<0)id=ids[0];
+    panels.forEach(function(p,i){
+      var on=ids[i]===id;p.classList.toggle('active',on);
+      var t=document.getElementById('t-'+ids[i]);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+      if(on){t.scrollIntoView({block:'nearest',inline:'center'});
+        side.innerHTML='';
+        [].forEach.call(p.querySelectorAll('h3'),function(h){
+          var li=document.createElement('li'),a=document.createElement('a');
+          a.href='#'+h.id;a.textContent=h.textContent;
+          a.addEventListener('click',function(e){e.preventDefault();h.scrollIntoView({behavior:'smooth'})});
+          li.appendChild(a);side.appendChild(li);
+        });
+        document.querySelector('.side').style.display=side.children.length?'':'none';
+      }
+    });
+    if(push){try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}window.scrollTo(0,0)}
+  }
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),false)});
+  tabs.addEventListener('keydown',function(e){
+    var cur=ids.indexOf(document.activeElement.id.replace('t-',''));if(cur<0)return;
+    var n=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:null;
+    if(n===null||n<0||n>=ids.length)return;e.preventDefault();show(ids[n],true);document.getElementById('t-'+ids[n]).focus();
+  });
+  show(location.hash.slice(1)||ids[0],false);
+})();
+</script>
+</body>
+</html>

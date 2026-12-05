@@ -7,3 +7,7 @@ Agence de prospection B2B externalisée, positionnée sur le rendez-vous qualifi
 ## Contenu
 
 Ce dépôt démarre avec ce README. Les éléments de cadrage (marché, concurrence, offre et tarifs, ICP) seront ajoutés au fil du projet.
+
+## Dossier de cadrage
+
+Interface HTML autonome (onglets, sommaire, encarts) : [`dossier-cadrage/index.html`](dossier-cadrage/index.html). Elle s'ouvre directement dans un navigateur.

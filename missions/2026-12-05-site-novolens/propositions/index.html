@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVOLENS — 3 propositions de direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:#14102F;background:#EEF0F4}
+.switch{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#14102Fee;backdrop-filter:blur(8px)}
+.switch button{font:600 14px Inter;border:1px solid #ffffff40;background:transparent;color:#fff;padding:9px 16px;border-radius:99px;cursor:pointer}
+.switch button[aria-selected=true]{background:#fff;color:#14102F}
+.intro{max-width:980px;margin:28px auto 8px;padding:0 20px;color:#3b3a4a;font-size:15px}
+.intro b{color:#14102F}
+.dir{display:none;max-width:1240px;margin:16px auto 60px;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -40px #14102F55}
+.dir.on{display:block}
+.note{padding:18px 26px;font-size:14px;border-top:1px dashed currentColor;opacity:.92}
+.note b{font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:12px;padding:15px 22px;border:0;cursor:pointer;font-size:16px}
+.micro{font-size:13.5px;opacity:.75;margin-top:10px}
+.picto{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.picto div{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600}
+.picto svg{flex:none;width:22px;height:22px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.picto{grid-template-columns:1fr 1fr}.cards3{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr!important}}
+
+/* ===== A — Continuité V5 : violet lumineux, widgets animés ===== */
+#A{background:#FCFBFF;color:#14102F}
+#A .hero{padding:70px 0 50px;background:radial-gradient(1200px 500px at 85% -10%,#E8E2FF,transparent 60%)}
+#A .hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+#A h1{font:800 clamp(34px,4.4vw,56px)/1.05 Inter;letter-spacing:-.03em;margin:0 0 18px}
+#A h1 em{font:italic 400 1.05em Newsreader;color:#4B39DD}
+#A .lead{font-size:19px;color:#4a4566;max-width:56ch}
+#A .btn{background:#4B39DD;color:#fff;box-shadow:0 12px 30px -12px #4B39DD}
+#A .picto svg{stroke:#4B39DD;fill:none;stroke-width:2}
+#A .feed{background:#fff;border:1px solid #E4DCFF;border-radius:20px;padding:18px;box-shadow:0 20px 50px -30px #4B39DD80}
+#A .feed h4{margin:0 0 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8A83B8;display:flex;gap:8px;align-items:center}
+#A .live{width:9px;height:9px;border-radius:50%;background:#1F9D6B;box-shadow:0 0 0 4px #1F9D6B30;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #1F9D6B10}}
+#A .rdv{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:11px;border-radius:14px;background:#F7F5FF;margin-bottom:8px;animation:in .5s both}
+#A .rdv .av{width:38px;height:38px;border-radius:12px;background:#4B39DD;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+#A .rdv small{display:block;color:#8A83B8;font-size:12.5px}
+#A .tag{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:#DFF5EA;color:#137A50}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+#A .s2{padding:70px 0;background:#fff}
+#A h2{font:800 clamp(26px,3vw,38px)/1.15 Inter;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+#A .card{background:#FCFBFF;border:1px solid #E8E2FF;border-radius:18px;padding:22px}
+#A .card q{display:block;font:italic 600 19px/1.35 Newsreader;color:#4B39DD;margin-bottom:10px;quotes:none}
+#A .note{color:#4B39DD;background:#F4F1FF}
+
+/* ===== B — Éditorial / cabinet : crème, encre, serif, la fiche de qualification au centre ===== */
+#B{background:#F6F3EC;color:#1B2230}
+#B .hero{padding:78px 0 56px}
+#B .eyebrow{font:500 12.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#6B6455}
+#B .hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+#B h1{font:600 clamp(36px,4.6vw,60px)/1.04 Newsreader;letter-spacing:-.015em;margin:14px 0 20px}
+#B h1 span{color:#B4532A}
+#B .lead{font-size:18.5px;color:#3E4453;max-width:54ch}
+#B .btn{background:#1B2230;color:#F6F3EC;border-radius:4px}
+#B .btn:hover{background:#B4532A}
+#B .picto{border-top:1px solid #1B223025;padding-top:22px}
+#B .picto svg{stroke:#B4532A;fill:none;stroke-width:1.8}
+#B .fiche{background:#fff;border:1px solid #1B22301f;border-radius:6px;padding:22px 22px 16px;box-shadow:12px 12px 0 #1B22300d;font-size:14.5px}
+#B .fiche header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #1B22301a;padding-bottom:10px;margin-bottom:10px}
+#B .fiche header b{font:600 18px Newsreader}
+#B .fiche .stamp{font:500 11px 'JetBrains Mono';color:#2F7D4A;border:1.5px solid #2F7D4A;padding:3px 7px;border-radius:3px;transform:rotate(-3deg)}
+#B .crit{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dotted #1B223030;cursor:pointer}
+#B .crit .k{color:#6B6455}
+#B .crit .v{font-weight:600}
+#B .crit .ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2F7D4A;color:#fff;font-size:12px;margin-left:8px;transform:scale(0);transition:.35s}
+#B .fiche.done .ok{transform:scale(1)}
+#B .fiche footer{font:500 11.5px 'JetBrains Mono';color:#6B6455;margin-top:10px}
+#B .s2{padding:70px 0;background:#EFEADF}
+#B h2{font:600 clamp(28px,3.2vw,42px)/1.12 Newsreader;margin:0 0 14px;max-width:24ch}
+#B .card{background:#F6F3EC;border-left:3px solid #B4532A;padding:20px 22px}
+#B .card q{display:block;font:italic 400 20px/1.35 Newsreader;margin-bottom:10px;quotes:none}
+#B .note{color:#1B2230;background:#EFEADF}
+
+/* ===== C — Tableau de bord sombre : la preuve chiffrée, simulateur ===== */
+#C{background:#0E1220;color:#E9ECF5}
+#C .hero{padding:72px 0 52px;background:radial-gradient(900px 420px at 15% 0%,#1E2A55,transparent 65%)}
+#C .hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+#C h1{font:700 clamp(34px,4.3vw,56px)/1.06 'Space Grotesk';letter-spacing:-.025em;margin:0 0 18px}
+#C h1 mark{background:none;color:#FFD84D}
+#C .lead{font-size:18.5px;color:#AEB6CC;max-width:56ch}
+#C .btn{background:#FFD84D;color:#0E1220}
+#C .picto svg{stroke:#FFD84D;fill:none;stroke-width:2}
+#C .sim{background:#161C30;border:1px solid #2A3355;border-radius:18px;padding:22px}
+#C .sim h4{margin:0 0 4px;font:600 16px 'Space Grotesk'}
+#C .sim p{margin:0 0 16px;color:#8D96B2;font-size:13.5px}
+#C label{display:block;font-size:13.5px;color:#AEB6CC;margin:12px 0 6px}
+#C label b{color:#fff;float:right}
+#C input[type=range]{width:100%;accent-color:#FFD84D}
+#C .out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#C .out div{background:#0E1220;border:1px solid #2A3355;border-radius:12px;padding:12px}
+#C .out small{display:block;color:#8D96B2;font-size:12px}
+#C .out b{font:700 24px 'Space Grotesk';color:#FFD84D}
+#C .out .bad b{color:#FF8CA3}
+#C .sim .fine{font-size:11.5px;color:#6F789A;margin-top:12px}
+#C .s2{padding:70px 0;background:#121729}
+#C h2{font:700 clamp(26px,3vw,38px)/1.15 'Space Grotesk';margin:0 0 14px;max-width:24ch}
+#C .card{background:#161C30;border:1px solid #2A3355;border-radius:16px;padding:22px}
+#C .card q{display:block;font:600 18px/1.35 'Space Grotesk';color:#fff;margin-bottom:10px;quotes:none}
+#C .card p{color:#AEB6CC}
+#C .note{color:#FFD84D;background:#161C30}
+</style>
+</head>
+<body>
+<nav class="switch" role="tablist" aria-label="Directions">
+  <button role="tab" aria-selected="true" data-d="A">A · Continuité V5</button>
+  <button role="tab" aria-selected="false" data-d="B">B · Éditorial cabinet</button>
+  <button role="tab" aria-selected="false" data-d="C">C · Tableau de bord sombre</button>
+</nav>
+<p class="intro"><b>3 directions pour le même copywriting.</b> Chacune montre le hero, la bande de réassurance, la section « miroir » et un <b>widget signature</b>. La structure finale (10 sections) est identique dans les trois cas ; seule l'identité visuelle et le widget phare changent. Les widgets de chaque direction peuvent être mélangés.</p>
+
+<!-- ======================= A ======================= -->
+<section class="dir on" id="A">
+  <div class="hero"><div class="wrap hgrid">
+    <div>
+      <h1>Vous savez vendre. <em>C'est prospecter</em> qui vous coûte du temps.</h1>
+      <p class="lead">NOVOLENS remplit votre agenda de rendez-vous qualifiés avec vos vrais décideurs — pendant que vous faites ce que vous savez faire : vendre, produire, diriger.</p>
+      <a class="btn" href="#">Réserver un diagnostic gratuit de 20 min →</a>
+      <p class="micro">Sans engagement · 20 minutes pour évaluer si nous pouvons vous être utiles (parfois la réponse est non)</p>
+    </div>
+    <div class="feed" aria-live="polite"><h4><span class="live"></span>Rendez-vous de la semaine</h4><div id="feedA"></div></div>
+  </div>
+  <div class="wrap picto">
+    <div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M9 15l2 2 4-4"/></svg>RDV honorés, pas des créneaux remplis</div>
+    <div><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M10 13h6M10 17h6"/></svg>Qualification vérifiable sous 24 h</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>1 seul interlocuteur dédié</div>
+    <div><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sortie possible à tout moment</div>
+  </div></div>
+  <div class="s2"><div class="wrap">
+    <h2>On ne va pas vous apprendre à vendre. On va vous éviter de faire semblant de prospecter.</h2>
+    <div class="cards3">
+      <div class="card"><q>« Je prospecte quand je peux, c'est-à-dire presque jamais. »</q>Un pipeline en dents de scie, des mois de panique, des mois d'accalmie.</div>
+      <div class="card"><q>« J'ai déjà testé une agence. J'ai arrêté. »</q>Vous avez payé pour du volume. Vous cherchiez de la qualité.</div>
+      <div class="card"><q>« Le problème n'est pas de trouver des contacts. C'est de trouver LES bons. »</q>Des décideurs sur-sollicités, filtrés, injoignables.</div>
+    </div>
+  </div></div>
+  <p class="note"><b>Direction A.</b> On garde l'ADN de la V5 (violet #4B39DD, Inter + Newsreader italique, cartes douces, animations) et on le recâble sur le nouveau copy. <b>Widget phare :</b> fil « rendez-vous de la semaine » qui se remplit, chaque RDV marqué « honoré » ou « compte-rendu envoyé ». On réutilise aussi l'agenda Sans/Avec et le parcours en 4 étapes animé de la V5. <b>+</b> rapide, cohérent avec l'existant. <b>−</b> style « SaaS violet » assez répandu.</p>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="dir" id="B">
+  <div class="hero"><div class="wrap hgrid">
+    <div>
+      <span class="eyebrow">Prospection B2B externalisée · Rendez-vous qualifiés</span>
+      <h1>Vous savez vendre. <span>C'est prospecter</span> qui vous coûte du temps.</h1>
+      <p class="lead">NOVOLENS remplit votre agenda de rendez-vous qualifiés avec vos vrais décideurs — pendant que vous faites ce que vous savez faire : vendre, produire, diriger.</p>
+      <a class="btn" href="#">Réserver un diagnostic gratuit de 20 min →</a>
+      <p class="micro">Sans engagement · 20 minutes pour évaluer si nous pouvons vous être utiles (parfois la réponse est non)</p>
+    </div>
+    <article class="fiche" id="ficheB" aria-label="Exemple de compte-rendu de qualification">
+      <header><b>Compte-rendu de qualification</b><span class="stamp">QUALIFIÉ</span></header>
+      <div class="crit"><span class="k">Décideur</span><span class="v">Directeur général · ETI industrielle<span class="ok">✓</span></span></div>
+      <div class="crit"><span class="k">Besoin identifié</span><span class="v">Réduire les délais de maintenance<span class="ok">✓</span></span></div>
+      <div class="crit"><span class="k">Échéance</span><span class="v">Décision avant fin T1<span class="ok">✓</span></span></div>
+      <div class="crit"><span class="k">Rôle dans la décision</span><span class="v">Signataire final<span class="ok">✓</span></span></div>
+      <div class="crit"><span class="k">Rendez-vous</span><span class="v">Jeudi 10 h · confirmé la veille<span class="ok">✓</span></span></div>
+      <footer>Envoyé 18 h après la prise de RDV · exemple illustratif</footer>
+    </article>
+  </div>
+  <div class="wrap picto">
+    <div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M9 15l2 2 4-4"/></svg>RDV honorés, pas des créneaux remplis</div>
+    <div><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M10 13h6M10 17h6"/></svg>Qualification vérifiable sous 24 h</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>1 seul interlocuteur dédié</div>
+    <div><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sortie possible à tout moment</div>
+  </div></div>
+  <div class="s2"><div class="wrap">
+    <h2>On ne va pas vous apprendre à vendre. On va vous éviter de faire semblant de prospecter.</h2>
+    <div class="cards3">
+      <div class="card"><q>« Je prospecte quand je peux, c'est-à-dire presque jamais. »</q>Un pipeline en dents de scie, des mois de panique, des mois d'accalmie.</div>
+      <div class="card"><q>« J'ai déjà testé une agence. J'ai arrêté. »</q>Vous avez payé pour du volume. Vous cherchiez de la qualité.</div>
+      <div class="card"><q>« Le problème n'est pas de trouver des contacts. C'est de trouver LES bons. »</q>Des décideurs sur-sollicités, filtrés, injoignables.</div>
+    </div>
+  </div></div>
+  <p class="note"><b>Direction B.</b> Ton « cabinet de conseil » : papier crème, encre bleu nuit, accent terre cuite, titres en serif Newsreader, détails en police mono. <b>Widget phare :</b> le compte-rendu de qualification qui se coche critère par critère au survol — c'est la preuve concrète de la promesse « la qualification est écrite, pas promise ». <b>+</b> colle le mieux au ton du copy (factuel, presque clinique, anti-superlatif), se distingue des agences « startup ». <b>−</b> moins spectaculaire, demande de bonnes photos sobres.</p>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="dir" id="C">
+  <div class="hero"><div class="wrap hgrid">
+    <div>
+      <h1>Vous savez vendre. <mark>C'est prospecter</mark> qui vous coûte du temps.</h1>
+      <p class="lead">NOVOLENS remplit votre agenda de rendez-vous qualifiés avec vos vrais décideurs — pendant que vous faites ce que vous savez faire : vendre, produire, diriger.</p>
+      <a class="btn" href="#">Réserver un diagnostic gratuit de 20 min →</a>
+      <p class="micro">Sans engagement · 20 minutes pour évaluer si nous pouvons vous être utiles (parfois la réponse est non)</p>
+    </div>
+    <div class="sim">
+      <h4>Combien vous coûte votre prospection ?</h4>
+      <p>Déplacez les curseurs : votre temps, vos résultats.</p>
+      <label>Heures de prospection par semaine <b id="hC">6 h</b></label><input id="h" type="range" min="1" max="20" value="6">
+      <label>RDV qualifiés obtenus par mois <b id="rC">3</b></label><input id="r" type="range" min="0" max="15" value="3">
+      <label>Valeur de votre heure (€) <b id="vC">120 €</b></label><input id="v" type="range" min="40" max="300" step="10" value="120">
+      <div class="out">
+        <div class="bad"><small>Coût réel d'un RDV aujourd'hui</small><b id="cost">—</b></div>
+        <div><small>Heures rendues par mois</small><b id="hours">—</b></div>
+      </div>
+      <p class="fine">Calcul : heures × 4,3 semaines × valeur horaire ÷ RDV obtenus. Indicatif, à affiner pendant le diagnostic.</p>
+    </div>
+  </div>
+  <div class="wrap picto">
+    <div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M9 15l2 2 4-4"/></svg>RDV honorés, pas des créneaux remplis</div>
+    <div><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M10 13h6M10 17h6"/></svg>Qualification vérifiable sous 24 h</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>1 seul interlocuteur dédié</div>
+    <div><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sortie possible à tout moment</div>
+  </div></div>
+  <div class="s2"><div class="wrap">
+    <h2>On ne va pas vous apprendre à vendre. On va vous éviter de faire semblant de prospecter.</h2>
+    <div class="cards3">
+      <div class="card"><q>« Je prospecte quand je peux, c'est-à-dire presque jamais. »</q><p>Un pipeline en dents de scie, des mois de panique, des mois d'accalmie.</p></div>
+      <div class="card"><q>« J'ai déjà testé une agence. J'ai arrêté. »</q><p>Vous avez payé pour du volume. Vous cherchiez de la qualité.</p></div>
+      <div class="card"><q>« Le problème n'est pas de trouver des contacts. C'est de trouver LES bons. »</q><p>Des décideurs sur-sollicités, filtrés, injoignables.</p></div>
+    </div>
+  </div></div>
+  <p class="note"><b>Direction C.</b> Interface « tableau de bord » : fond nuit, jaune #FFD84D (repris de la V5), Space Grotesk. <b>Widget phare :</b> simulateur « combien vous coûte votre prospection » branché sur la phrase de la section 10 (« plus de 5 h/semaine pour moins de 5 RDV »). Le visiteur calcule lui-même son coût par RDV avant de voir les offres. <b>+</b> le plus engageant, très « outil ». <b>−</b> le sombre est moins rassurant pour un dirigeant de PME traditionnelle.</p>
+</section>
+
+<script>
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.dir').forEach(d=>d.classList.toggle('on',d.id===b.dataset.d));
+});
+/* A — fil de RDV */
+const rdv=[["DG","Directeur général","ETI industrielle · jeudi 10 h","Honoré"],["DA","Directrice achats","Distribution · mardi 14 h","CR envoyé"],["DSI","DSI","Éditeur logiciel · lundi 9 h","Honoré"],["DC","Directeur commercial","Services B2B · vendredi 11 h","Confirmé"]];
+const fA=document.getElementById('feedA');let i=0;
+function addA(){if(i>=rdv.length){fA.innerHTML='';i=0}const[a,t,s,g]=rdv[i++];fA.insertAdjacentHTML('beforeend',`<div class="rdv"><span class="av">${a}</span><span><b>${t}</b><small>${s}</small></span><span class="tag">${g}</span></div>`)}
+addA();setInterval(addA,1800);
+/* B — fiche qui se coche */
+const fB=document.getElementById('ficheB');new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&setTimeout(()=>fB.classList.add('done'),400))).observe(fB);
+fB.onmouseenter=()=>{fB.classList.remove('done');setTimeout(()=>fB.classList.add('done'),250)};
+/* C — simulateur */
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('fr-FR');
+function sim(){const h=+$('h').value,r=+$('r').value,v=+$('v').value;$('hC').textContent=h+' h';$('rC').textContent=r;$('vC').textContent=v+' €';
+ const m=h*4.3*v;$('cost').textContent=r?fmt(m/r)+' €':'∞';$('hours').textContent=fmt(h*4.3)+' h'}
+['h','r','v'].forEach(k=>$(k).oninput=sim);sim();
+</script>
+</body>
+</html>

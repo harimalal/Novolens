@@ -11,3 +11,7 @@ Ce dépôt démarre avec ce README. Les éléments de cadrage (marché, concurre
 ## Dossier de cadrage
 
 Interface HTML autonome (onglets, sommaire, encarts) : [`dossier-cadrage/index.html`](dossier-cadrage/index.html). Elle s'ouvre directement dans un navigateur.
+
+## Landing pages
+
+Quatre propositions de charte graphique, même texte : [`landing/index.html`](landing/index.html) (Précision, Nuit, Éditorial, Impact). Le formulaire email + téléphone se branche en renseignant `ENDPOINT` en bas de chaque page.

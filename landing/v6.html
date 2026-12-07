@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVOLENS · Des rendez-vous qualifiés</title>
+<meta name="description" content="Prospection B2B externalisée pour PME et scale-ups : des rendez-vous qualifiés, payés quand ils ont lieu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Charte Crème & Noir luxe : alternance de sections noir profond et crème, filets et détails or, Bodoni haute couture, capitales très espacées. */
+:root{--black:#0e0d0b;--black2:#191714;--cream:#efe5d3;--cream2:#f7f1e6;--gold:#c2a265;--ink:#0e0d0b;--muted-d:#a89d8a;--muted-l:#6c6253;--line-d:#2e2a24;--line-l:#d8cbb3;--err:#e0806b;--ok:#b9c99a;--focus:#c2a265;
+--fd:"Bodoni Moda",Didot,Georgia,serif;--fb:"Jost",system-ui,sans-serif;color-scheme:dark}
+body{background:var(--black);color:var(--cream);font:300 17px/1.7 var(--fb)}
+.nav{padding:20px 0;position:sticky;top:0;z-index:10;background:rgba(14,13,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-d)}
+.logo{font:400 20px var(--fd);letter-spacing:.5em;color:var(--cream)}
+.btn{display:inline-block;background:var(--gold);color:var(--black);border:1px solid var(--gold);font:500 12px var(--fb);letter-spacing:.28em;text-transform:uppercase;padding:18px 32px;text-decoration:none;cursor:pointer;border-radius:0;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn-small{padding:10px 18px;font-size:10px;background:transparent;color:var(--gold)}.btn-small:hover{background:var(--gold);color:var(--black)}
+section{padding:120px 0}
+.num{font:400 11px var(--fb);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:16px}
+.num::before{content:"";width:48px;height:1px;background:var(--gold)}
+h2{font:400 clamp(36px,4.8vw,60px)/1.08 var(--fd);max-width:18ch;margin-bottom:60px}
+/* sections crème */
+.problem,.offers{background:var(--cream);color:var(--ink)}
+.problem .stat span,.offers .plan p:last-child,.problem .src,.offers .cta-row{color:var(--muted-l)}
+.problem .num,.offers .num{color:#8f7440}.problem .num::before,.offers .num::before{background:#8f7440}
+.hero{padding:110px 0 120px;border-bottom:1px solid var(--line-d);background:radial-gradient(ellipse at 80% 0%,rgba(194,162,101,.14),transparent 55%),var(--black)}
+.hero .in{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:center}
+.kicker{font:400 11px var(--fb);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:30px}
+h1{font:400 clamp(46px,6.6vw,88px)/1.02 var(--fd);letter-spacing:-.01em}
+h1 em{display:block;font-style:italic;color:var(--gold)}
+.lead{font:300 19px/1.65 var(--fb);color:var(--muted-d);max-width:42ch;margin:32px 0 0}
+.proofs{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.proofs li::before{content:"◆";color:var(--gold);margin-right:14px;font-size:9px;vertical-align:2px}
+.lead-form{background:var(--cream);color:var(--ink);padding:44px 40px;display:grid;gap:22px;position:relative;outline:1px solid var(--gold);outline-offset:10px}
+.form-title{font:italic 400 30px/1.2 var(--fd);text-align:center}
+label{font:500 10px var(--fb);letter-spacing:.3em;text-transform:uppercase;color:var(--muted-l)}
+input{border:0;border-bottom:1px solid var(--line-l);background:transparent;padding:10px 0;font:400 18px var(--fb);color:var(--ink);border-radius:0}
+input:focus{outline:none;border-bottom-color:#8f7440}input::placeholder{color:#b3a68f}
+.lead-form .btn{width:100%;background:var(--black);color:var(--cream);border-color:var(--black)}
+.lead-form .btn:hover{background:transparent;color:var(--black)}
+.fine{font-size:12.5px;color:var(--muted-l);text-align:center}.status{text-align:center;font-size:14px}
+.lead-form.is-err .status{color:#a2311f}.lead-form.is-ok .status{color:#4f6b3a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-l)}
+.stat{padding:36px 32px 0 0;display:grid;gap:14px}.stat+.stat{padding-left:32px;border-left:1px solid var(--line-l)}
+.stat b{font:400 clamp(48px,5.6vw,76px)/1 var(--fd)}.stat span{max-width:28ch}
+.src{font-size:12px;margin-top:36px;letter-spacing:.04em}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d)}
+.card{background:var(--black);padding:44px 40px;transition:background .3s}.card:hover{background:var(--black2)}
+.card h3{font:400 30px/1.15 var(--fd);margin-bottom:14px}.card h3::after{content:"";display:block;width:32px;height:1px;background:var(--gold);margin-top:18px}
+.card p{color:var(--muted-d)}
+.punch{font:italic 400 clamp(26px,3vw,38px)/1.3 var(--fd);color:var(--gold);margin-top:64px;max-width:28ch}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line-l)}
+.plan{padding:44px 36px;display:grid;gap:16px;align-content:start}.plan+.plan{border-left:1px solid var(--line-l)}
+.plan-main{background:var(--black);color:var(--cream)}.plan-main p:last-child{color:var(--muted-d)!important}.plan-main .plan-name{color:var(--gold)}.plan-main .price small{color:var(--muted-d)}
+.plan-name{font:500 11px var(--fb);letter-spacing:.36em;text-transform:uppercase;color:#8f7440}
+.price{font:400 50px/1 var(--fd)}.price small{display:block;font:300 13px var(--fb);color:var(--muted-l);margin-top:12px;letter-spacing:.02em}
+.cta-row{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:52px;font-size:14px}
+.offers .btn{background:var(--black);color:var(--cream);border-color:var(--black)}.offers .btn:hover{background:transparent;color:var(--black)}
+.faq .in{max-width:860px}
+details{border-top:1px solid var(--line-d);padding:26px 0}details:last-child{border-bottom:1px solid var(--line-d)}
+summary{font:400 24px/1.3 var(--fd);display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:300 24px var(--fb);color:var(--gold)}details[open] summary::after{content:"−"}
+details p{color:var(--muted-d);margin-top:14px;max-width:62ch}
+.foot{padding:44px 0;border-top:1px solid var(--line-d);color:var(--muted-d);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:860px){.hero .in,.stats,.cards,.plans{grid-template-columns:1fr}.plan+.plan{border-left:0;border-top:1px solid var(--line-l)}.stat+.stat{border-left:0;padding-left:0;border-top:1px solid var(--line-l)}.stat{padding-bottom:28px}section{padding:76px 0}.lead-form{padding:32px 24px}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}
+img{max-width:100%}.in{max-width:1140px;margin:0 auto;padding:0 20px}
+a{color:inherit}h1,h2,h3{text-wrap:balance;margin:0}p{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.field{display:grid;gap:6px}input{font:inherit;width:100%}
+input[aria-invalid="true"]{outline:2px solid var(--err)}
+.status:empty{display:none}.is-err .status{color:var(--err)}.is-ok .status{color:var(--ok)}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+.nav .in,.foot .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.vswitch{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(20,20,20,.88);font:600 12px/1 system-ui,sans-serif}
+.vswitch a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:999px}.vswitch a[aria-current]{background:#fff;color:#111}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="in">
+  <a class="logo" href="#top">NOVOLENS</a>
+  <a class="btn btn-small" href="#contact">Demander un appel</a>
+</div></header>
+
+<main id="top">
+<section class="hero" id="contact"><div class="in">
+  <div class="hero-text">
+    <p class="kicker">Prospection B2B externalisée</p>
+    <h1>Des rendez-vous qualifiés. <em>Pas des créneaux remplis.</em></h1>
+    <p class="lead">Vous passez 15 heures par semaine à prospecter pour 3 rendez-vous. Nous prenons la prospection. Vous gardez la vente.</p>
+    <ul class="proofs">
+      <li>RDV qualifié défini au contrat</li>
+      <li>Prime payée au RDV honoré</li>
+      <li>Aucun frais de setup</li>
+    </ul>
+  </div>
+  <form class="lead-form" novalidate>
+    <p class="form-title">Parlons de votre pipeline</p>
+    <div class="field">
+      <label for="email">Email professionnel</label>
+      <input id="email" name="email" type="email" autocomplete="email" required placeholder="prenom@entreprise.fr">
+    </div>
+    <div class="field">
+      <label for="tel">Téléphone direct</label>
+      <input id="tel" name="tel" type="tel" autocomplete="tel" required placeholder="06 12 34 56 78">
+    </div>
+    <button class="btn" type="submit">Être rappelé</button>
+    <p class="fine">Un premier appel pour voir si nous sommes faits pour travailler ensemble. Si ce n'est pas le cas, on vous le dit.</p>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<section class="problem"><div class="in">
+  <p class="num">01 · Le constat</p>
+  <h2>Le problème n'est pas vous. Le marché s'est durci.</h2>
+  <div class="stats">
+    <div class="stat"><b>2,53 %</b><span>des appels à froid aboutissent en 2025, contre 4,82 % un an plus tôt</span></div>
+    <div class="stat"><b>5,8 %</b><span>de réponse en moyenne à un email de prospection</span></div>
+    <div class="stat"><b>1 sur 2 ou 3</b><span>clients d'agences changent de prestataire après 6 à 12 mois</span></div>
+  </div>
+  <p class="src">Taux d'appel et d'email : Baromètre DataProspects 2026.</p>
+</div></section>
+
+<section class="method"><div class="in">
+  <p class="num">02 · Notre engagement</p>
+  <h2>Chez nous, un rendez-vous, c'est un acheteur.</h2>
+  <div class="cards">
+    <article class="card"><h3>Qualifié par écrit</h3><p>Besoin identifié, échéance connue, rôle dans la décision vérifié. Compte-rendu sous 24 h.</p></article>
+    <article class="card"><h3>Payé quand il a lieu</h3><p>Notre prime tombe au rendez-vous honoré, pas au créneau pris.</p></article>
+    <article class="card"><h3>Spécialistes de votre secteur</h3><p>SaaS B2B, conseil, industrie. Nous connaissons vos acheteurs et leurs objections.</p></article>
+    <article class="card"><h3>Rien de caché</h3><p>Un espace partagé : chaque compte, chaque échange, chaque prochaine action.</p></article>
+  </div>
+  <p class="punch">Vous gardez le rendez-vous, la relation et la décision. Nous faisons le reste.</p>
+</div></section>
+
+<section class="offers"><div class="in">
+  <p class="num">03 · Nos formules</p>
+  <h2>Commencez petit. Montez quand ça marche.</h2>
+  <div class="plans">
+    <article class="plan"><p class="plan-name">Pilote</p><p class="price">1 900 €<small>HT, un mois</small></p><p>Un canal, une cible précise, 4 à 6 rendez-vous qualifiés. Pour tester sans vous engager.</p></article>
+    <article class="plan plan-main"><p class="plan-name">Croissance</p><p class="price">2 900 €<small>HT par mois + 150 € par RDV honoré</small></p><p>Téléphone, LinkedIn et email. 8 à 12 rendez-vous par mois, point chaque semaine.</p></article>
+    <article class="plan"><p class="plan-name">Sur-mesure</p><p class="price">dès 4 500 €<small>HT par mois</small></p><p>Cibles complexes, plusieurs décideurs, reporting avancé et intégration à votre CRM.</p></article>
+  </div>
+  <div class="cta-row"><a class="btn" href="#contact">Demander un appel</a><span>Mise en place incluse dans le premier mois.</span></div>
+</div></section>
+
+<section class="faq"><div class="in">
+  <p class="num">Questions fréquentes</p>
+  <h2>Avant de nous appeler</h2>
+  <details><summary>Qu'est-ce qu'un rendez-vous qualifié ?</summary><p>Un prospect qui a un besoin identifié, une échéance connue, et un rôle vérifié dans la décision. La définition est écrite dans le contrat, et vous recevez le compte-rendu de qualification sous 24 h.</p></details>
+  <details><summary>Pourquoi un fixe, et pas seulement un paiement au rendez-vous ?</summary><p>Le 100 % variable pousse à remplir des créneaux, pas à trouver des acheteurs. Le fixe paie le ciblage, la rédaction et les relances. La prime au rendez-vous honoré aligne nos intérêts sur les vôtres.</p></details>
+  <details><summary>Et si le prospect ne vient pas ?</summary><p>Vous ne payez pas la prime. Elle n'est due que pour un rendez-vous qui a réellement eu lieu.</p></details>
+  <details><summary>Y a-t-il des frais de mise en place ?</summary><p>Non. La mise en place est incluse dans le forfait du premier mois.</p></details>
+  <details><summary>Est-ce que je garde la main sur ma relation client ?</summary><p>Oui. Vous suivez chaque compte dans un espace partagé, et c'est vous qui menez le rendez-vous et la vente.</p></details>
+  <details><summary>Pour qui ce n'est pas fait ?</summary><p>Les entreprises de moins de 10 salariés aux offres sous 500 €, les grands groupes, le secteur public, et les entreprises qui n'ont pas encore de processus pour transformer un rendez-vous en vente.</p></details>
+</div></section>
+</main>
+
+<footer class="foot"><div class="in"><span class="logo">NOVOLENS</span><span>Prospection B2B pour PME et scale-ups · France</span></div></footer>
+
+<nav class="vswitch" aria-label="Versions"><a href="v1.html">Précision</a><a href="v2.html">Nuit</a><a href="v3.html">Éditorial</a><a href="v4.html">Impact</a><a href="v5.html">Crème</a><a href="v6.html" aria-current="page">Crème & Noir</a><a href="index.html">Toutes</a></nav>
+
+<script>
+/* Relier le formulaire : renseigner l'URL de votre outil (Formspree, Brevo, HubSpot, Make...). Vide = aperçu, rien n'est envoyé. */
+var ENDPOINT = "";
+document.querySelectorAll('.lead-form').forEach(function(f){
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var em=f.querySelector('#email'), tel=f.querySelector('#tel'), st=f.querySelector('.status');
+    var okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
+    var okT=tel.value.replace(/\D/g,'').length>=9;
+    em.setAttribute('aria-invalid',!okE); tel.setAttribute('aria-invalid',!okT);
+    f.classList.remove('is-ok','is-err');
+    if(!okE||!okT){ f.classList.add('is-err'); st.textContent=!okE?"Vérifiez l'adresse email.":"Vérifiez le numéro de téléphone (9 chiffres minimum)."; (okE?tel:em).focus(); return; }
+    if(!ENDPOINT){ f.classList.add('is-err'); st.textContent="Aperçu : ce formulaire n'est relié à aucun service, rien n'a été envoyé."; return; }
+    st.textContent="Envoi…";
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em.value.trim(),telephone:tel.value.trim(),source:'landing'})})
+      .then(function(r){ if(!r.ok) throw 0; f.classList.add('is-ok'); st.textContent="Merci, nous vous rappelons très vite."; f.reset(); })
+      .catch(function(){ f.classList.add('is-err'); st.textContent="L'envoi a échoué. Réessayez dans un instant."; });
+  });
+});
+</script>
+
+</body>
+</html>

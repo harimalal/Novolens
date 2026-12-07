@@ -14,4 +14,4 @@ Interface HTML autonome (onglets, sommaire, encarts) : [`dossier-cadrage/index.h
 
 ## Landing pages
 
-Quatre propositions de charte graphique, même texte : [`landing/index.html`](landing/index.html) (Précision, Nuit, Éditorial, Impact). Le formulaire email + téléphone se branche en renseignant `ENDPOINT` en bas de chaque page.
+Six propositions de charte graphique, même texte : [`landing/index.html`](landing/index.html) (Précision, Nuit, Éditorial, Impact, Crème, Crème & Noir). Le formulaire email + téléphone se branche en renseignant `ENDPOINT` en bas de chaque page.

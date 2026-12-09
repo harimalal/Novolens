@@ -45,6 +45,24 @@ a{color:var(--accent)}
 .hero p{margin:0;max-width:62ch;color:var(--muted);font-size:17px}
 .promise{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:15px}
 
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.lead-form{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px}
+.form-title{font-family:var(--font-display);font-weight:700;font-size:22px;margin:0!important;color:var(--ink)!important}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.field{display:grid;gap:5px}
+.lead-form label{font-size:13px;font-weight:600}
+.lead-form input{font:inherit;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.lead-form input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.lead-form input[aria-invalid="true"]{border-color:var(--warm)}
+.btn-submit{font:600 15px var(--font-body);background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 22px;cursor:pointer}
+.btn-submit:hover{filter:brightness(1.08)}
+:root[data-theme="dark"] .btn-submit{color:#06201d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-submit{color:#06201d}}
+.lead-form .fine{font-size:13px;color:var(--muted);max-width:none}
+.lead-form .status{font-size:14px;font-weight:600;max-width:none}.lead-form .status:empty{display:none}
+.lead-form.is-err .status{color:var(--warm)}.lead-form.is-ok .status{color:var(--good)}
 .tabbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 20px;max-width:1160px;margin:0 auto;scrollbar-width:thin}
 .tab{flex:none;border:0;background:transparent;color:var(--muted);font:600 14px/1 var(--font-body);padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -110,11 +128,28 @@ blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;co
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="eyebrow">Dossier de cadrage · décembre 2026</div>
-  <h1>NOVOLENS, la prospection B2B dont on <span>vérifie la valeur</span></h1>
-  <p>Marché, concurrence, offre, tarifs et profil client idéal pour lancer une agence de prospection externalisée sur le marché français.</p>
-  <span class="promise">Des rendez-vous qualifiés, pas des créneaux remplis.</span>
+<header class="hero"><div class="wrap hero-grid">
+  <div class="hero-text">
+    <div class="eyebrow">Dossier de cadrage · décembre 2026</div>
+    <h1>NOVOLENS, la prospection B2B dont on <span>vérifie la valeur</span></h1>
+    <p>Marché, concurrence, offre, tarifs et profil client idéal pour lancer une agence de prospection externalisée sur le marché français.</p>
+    <span class="promise">Des rendez-vous qualifiés, pas des créneaux remplis.</span>
+  </div>
+  <form class="lead-form" id="inscription" novalidate>
+    <p class="form-title">Inscrivez-vous</p>
+    <div class="row2">
+      <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" autocomplete="given-name" required placeholder="Camille"></div>
+      <div class="field"><label for="fonction">Fonction</label><input id="fonction" name="fonction" type="text" autocomplete="organization-title" required placeholder="CEO, fondateur…"></div>
+    </div>
+    <div class="field"><label for="societe">Société</label><input id="societe" name="societe" type="text" autocomplete="organization" required placeholder="Nom de votre entreprise"></div>
+    <div class="row2">
+      <div class="field"><label for="email">Email professionnel</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="prenom@entreprise.fr"></div>
+      <div class="field"><label for="tel">Téléphone direct</label><input id="tel" name="tel" type="tel" autocomplete="tel" required placeholder="06 12 34 56 78"></div>
+    </div>
+    <button class="btn-submit" type="submit">S'inscrire</button>
+    <p class="fine">Nous vous rappelons pour voir si nous sommes faits pour travailler ensemble.</p>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
 </div></header>
 
 <nav class="tabbar" aria-label="Sections du dossier"><div class="tabs" role="tablist" id="tabs"></div></nav>
@@ -475,6 +510,32 @@ blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;co
     if(n===null||n<0||n>=ids.length)return;e.preventDefault();show(ids[n],true);document.getElementById('t-'+ids[n]).focus();
   });
   show(location.hash.slice(1)||ids[0],false);
+})();
+</script>
+<script>
+/* Relier le formulaire : renseigner l'URL de votre outil (Formspree, Brevo, HubSpot, Make...). Vide = aperçu, rien n'est envoyé. */
+var ENDPOINT = "";
+(function(){
+  var form=document.getElementById('inscription');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var st=form.querySelector('.status'),data={},first=null,msg='';
+    ['prenom','fonction','societe','email','tel'].forEach(function(id){
+      var el=document.getElementById(id),v=el.value.trim(),ok=v.length>0;
+      if(id==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      if(id==='tel')ok=v.replace(/\D/g,'').length>=9;
+      el.setAttribute('aria-invalid',!ok);
+      if(!ok&&!first){first=el;msg=id==='email'?"Vérifiez l'adresse email.":id==='tel'?"Vérifiez le numéro de téléphone (9 chiffres minimum).":"Merci de remplir tous les champs.";}
+      data[id==='tel'?'telephone':id]=v;
+    });
+    form.classList.remove('is-ok','is-err');
+    if(first){form.classList.add('is-err');st.textContent=msg;first.focus();return;}
+    if(!ENDPOINT){form.classList.add('is-err');st.textContent="Aperçu : ce formulaire n'est relié à aucun service, rien n'a été envoyé.";return;}
+    data.source='site';st.textContent='Envoi…';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){if(!r.ok)throw 0;form.classList.add('is-ok');st.textContent='Merci, votre inscription est enregistrée. Nous vous rappelons très vite.';form.reset();})
+      .catch(function(){form.classList.add('is-err');st.textContent="L'envoi a échoué. Réessayez dans un instant.";});
+  });
 })();
 </script>
 </body>

@@ -79,3 +79,11 @@ h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}h2{font-size:clamp(1.8rem,3.2vw,2.6rem)}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:.9rem;margin-top:72px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media(max-width:760px){.menu{display:none}.f+.f{border-left:0;border-top:1px solid var(--line)}.arrow{display:none}.hero{padding-top:44px}}
+
+section[id]{scroll-margin-top:72px}
+.page.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.page.alt .step,.page.alt .form{background:var(--bg)}
+.page.alt .form{background:#fff}
+.page{padding:88px 0}
+footer{margin-top:0}
+.page.alt .tl span{background:#fff}

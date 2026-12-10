@@ -310,6 +310,50 @@ footer a{color:inherit}
   .ba-layer{padding:52px 0 40px}
 }
 @media (prefers-reduced-motion:reduce){.ba .mc-ev.ok{opacity:1!important;transform:none!important}}
+/* Comparateur avant / après */
+.ba{--h:760px;position:relative;height:var(--h);border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);touch-action:pan-y;user-select:none;cursor:ew-resize;background:#1c1840}
+.ba-layer{position:absolute;inset:0;display:grid;place-items:center;padding:56px 0 28px}
+.ba-avec{z-index:1;background:linear-gradient(120deg,#EFEBFF,#fff 55%,#E6E0FF)}
+.ba-sans{z-index:2;background:linear-gradient(120deg,#17132f,#241d4d 60%,#17132f);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-photo{position:absolute;inset:0;overflow:hidden}
+.ba-photo::before{content:"";position:absolute;top:0;height:100%;width:calc(1.78 * var(--h));background-size:100% 100%;background-repeat:no-repeat}
+.ba-sans .ba-photo{filter:grayscale(.55) brightness(.62);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 16%,transparent 38%);mask-image:linear-gradient(90deg,#000 0,#000 16%,transparent 38%)}
+.ba-sans .ba-photo::before{background-image:url(../img/sans.jpg);left:calc(16% - 0.86 * var(--h))}
+.ba-avec .ba-photo{-webkit-mask-image:linear-gradient(270deg,#000 0,#000 16%,transparent 38%);mask-image:linear-gradient(270deg,#000 0,#000 16%,transparent 38%)}
+.ba-avec .ba-photo::before{background-image:url(../img/avec-homme.jpg);left:calc(86% - 0.84 * var(--h))}
+.ba-chip{position:absolute;top:18px;z-index:2;padding:8px 16px;border-radius:99px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(75,57,221,.9)}
+.ba-sans .ba-chip{left:18px;background:#fff;color:var(--bad)}
+.ba-avec .ba-chip{right:18px}
+.ba .oc{height:620px;position:relative;z-index:1;width:min(64%,760px);box-shadow:0 30px 70px -30px rgba(0,0,0,.55);background:rgba(255,255,255,.96)}
+.ba .mc-cell{min-height:86px}
+.ba .mc-grid{min-height:0}
+.ba .mc-ev{font-size:.64rem}
+.ba .mc-ev b{display:block;font-size:.68rem}
+.ba .mc-ev i{display:block;font-style:normal;font-weight:500;opacity:.9}
+.ba .mc-ev em{display:block;font-style:normal;font-weight:800;margin-top:1px}
+.ba .mc-ev u{text-decoration:none;font-size:.52rem;font-weight:800;padding:1px 4px;border-radius:4px;background:rgba(255,255,255,.22)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--p);width:0;z-index:5;pointer-events:none}
+.ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.45)}
+.ba-grip{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);color:var(--brand)}
+.ba-grip svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0;-webkit-appearance:none;appearance:none}
+.ba:focus-within .ba-grip{outline:3px solid var(--brand-2);outline-offset:3px}
+.ba-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;padding:7px 14px;border-radius:99px;background:rgba(22,18,58,.78);color:#fff;font-size:.76rem;font-weight:700;pointer-events:none;transition:opacity .4s}
+.ba.touched .ba-hint{opacity:0}
+.ba .mc-ev.ok{opacity:0;transform:translateY(6px) scale(.9)}
+.ba.in .mc-ev.ok{animation:evIn .55s var(--ease) forwards;animation-delay:calc(.9s + var(--i)*.35s)}
+@media (max-width:900px){
+  .ba{--h:620px}
+  .ba .oc{width:94%;height:470px}
+  .ba .mc-cell{min-height:64px}
+  .ba .mc-ev i,.ba .mc-ev em{display:none}
+  .ba .mc-ev{font-size:.54rem}.ba .mc-ev b{font-size:.56rem}
+  .ba-photo{opacity:.55}
+  .ba-chip{top:12px;font-size:.66rem;padding:6px 12px}
+  .ba-sans .ba-chip{left:12px}.ba-avec .ba-chip{right:12px}
+  .ba-layer{padding:52px 0 40px}
+}
+@media (prefers-reduced-motion:reduce){.ba .mc-ev.ok{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body class="no-js">
@@ -368,7 +412,7 @@ footer a{color:inherit}
     </div>
     <div class="ba rv" id="ba" style="--p:50%" aria-label="Comparateur avant / après">
       <div class="ba-layer ba-avec">
-        <div class="ba-photo" role="img" aria-label="Interlocutrice souriante en tailleur"></div>
+        <div class="ba-photo" role="img" aria-label="Dirigeant souriant, assis à son bureau"></div>
         <span class="ba-chip">Avec NOVOLENS</span>
         <div class="oc mc is-avec"><div class="oc-bar"><span class="oc-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><b>Agenda</b><span class="oc-nav">‹ ›</span><span class="oc-month">Septembre 2026</span><span class="oc-view">Mois</span><span class="oc-count"><span class="js-count">0</span> RDV qualifiés</span></div><div class="mc-dow"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span></div><div class="mc-grid"><div class="mc-cell off"><small>31</small></div><div class="mc-cell"><small>1</small></div><div class="mc-cell"><small>2</small><span class="mc-ev ok" style="--i:0"><b>10:00 · C. Martin</b><i>Dir. achats</i><em><u>ETI</u> 120 M€</em></span></div><div class="mc-cell"><small>3</small></div><div class="mc-cell"><small>4</small><span class="mc-ev ok" style="--i:1"><b>14:30 · T. Leroy</b><i>DAF</i><em><u>ETI</u> 85 M€</em></span></div><div class="mc-cell"><small>7</small><span class="mc-ev ok" style="--i:2"><b>16:00 · S. Bernard</b><i>DSI</i><em><u>PME</u> 18 M€</em></span></div><div class="mc-cell"><small>8</small></div><div class="mc-cell"><small>9</small></div><div class="mc-cell"><small>10</small><span class="mc-ev ok" style="--i:3"><b>09:30 · J. Moreau</b><i>Dirigeant</i><em><u>PME</u> 32 M€</em></span></div><div class="mc-cell"><small>11</small></div><div class="mc-cell"><small>14</small></div><div class="mc-cell today"><small>15</small><span class="mc-ev ok" style="--i:4"><b>11:00 · N. Benali</b><i>DRH</i><em><u>ETI</u> 210 M€</em></span></div><div class="mc-cell"><small>16</small></div><div class="mc-cell"><small>17</small><span class="mc-ev ok" style="--i:5"><b>15:30 · M. Petit</b><i>Dir. commercial</i><em><u>ETI</u> 64 M€</em></span></div><div class="mc-cell"><small>18</small></div><div class="mc-cell"><small>21</small></div><div class="mc-cell"><small>22</small><span class="mc-ev ok" style="--i:6"><b>09:00 · C. Roux</b><i>Dir. achats</i><em><u>PME</u> 27 M€</em></span></div><div class="mc-cell"><small>23</small></div><div class="mc-cell"><small>24</small></div><div class="mc-cell"><small>25</small><span class="mc-ev ok" style="--i:7"><b>11:30 · A. Girard</b><i>DSI</i><em><u>ETI</u> 150 M€</em></span></div><div class="mc-cell"><small>28</small><span class="mc-ev ok" style="--i:8"><b>14:00 · L. Fournier</b><i>DAF</i><em><u>PME</u> 41 M€</em></span></div><div class="mc-cell"><small>29</small></div><div class="mc-cell"><small>30</small><span class="mc-ev ok" style="--i:9"><b>10:30 · H. Lambert</b><i>Dirigeant</i><em><u>ETI</u> 95 M€</em></span></div><div class="mc-cell off"><small>1</small></div><div class="mc-cell off"><small>2</small></div></div><div class="mc-foot "><b>0 h</b> de prospection pour vous · compte-rendu avant chaque RDV</div></div>
       </div>
@@ -501,6 +545,29 @@ footer a{color:inherit}
   }, { threshold: .25 });
   document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
 
+
+
+  /* Comparateur avant / après */
+  var ba = document.getElementById("ba");
+  if (ba) {
+    var rng = ba.querySelector(".ba-range"), raf;
+    function setP(v) { v = Math.max(0, Math.min(100, v)); ba.style.setProperty("--p", v + "%"); rng.value = v; }
+    function touch() { ba.classList.add("touched"); cancelAnimationFrame(raf); }
+    function fromX(x) { var r = ba.getBoundingClientRect(); setP((x - r.left) / r.width * 100); }
+    rng.addEventListener("input", function () { touch(); setP(+rng.value); });
+    ba.addEventListener("pointerdown", function (e) { touch(); fromX(e.clientX); });
+    ba.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || e.buttons) { touch(); fromX(e.clientX); } });
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return; o.disconnect(); ba.classList.add("in");
+      var n = ba.querySelectorAll(".ba-avec .mc-ev").length, c = 0, cn = ba.querySelector(".js-count");
+      var iv = setInterval(function () { cn.textContent = ++c; if (c >= n) clearInterval(iv); }, 350);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var t0 = performance.now(), from = 94, to = 50; setP(from);
+      (function step(t) { var k = Math.min(1, (t - t0 - 500) / 1400);
+        if (k >= 0) setP(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) raf = requestAnimationFrame(step); })(t0);
+    }, { threshold: .35 }).observe(ba);
+  }
 
 
   /* Comparateur avant / après */

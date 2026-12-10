@@ -419,6 +419,27 @@ section[id]{scroll-margin-top:72px}
 .ba-photo::after{content:"";position:absolute;inset:0}
 .ba-sans .ba-photo::after{background:rgba(8,6,28,.5)}
 .ba-avec .ba-photo::after{background:rgba(255,255,255,.45)}
+
+/* Image visible en entier : plus de dégradé de masque */
+.ba-sans .ba-photo,.ba-avec .ba-photo{-webkit-mask-image:none;mask-image:none}
+.ba-photo::before{left:0!important;width:100%;background-size:cover;background-position:50% 50%}
+.ba-sans .ba-photo::before{background-position:30% 50%}
+.ba-avec .ba-photo::before{background-position:75% 50%}
+.ba-photo{opacity:1!important}
+
+/* Cartes resserrées côté droit pour laisser voir les personnes */
+.ba-sans .ba-photo::before,.ba-avec .ba-photo::before{background-position:100% 50%}
+@media (min-width:901px){
+  .ba .oc{width:400px}
+  .ba-sans .oc{right:22px;left:auto}
+  .ba-avec .oc{left:auto;right:250px}
+  .ba-list{left:auto;right:22px;width:216px}
+  .ba-list li{grid-template-columns:26px 1fr auto;gap:6px;padding:6px}
+  .ba-list .av{width:26px;height:26px;font-size:.56rem}
+  .ba-list .who i{font-size:.58rem}
+  .ba .mc-cell{padding:4px}
+  .ba .mc-ev b,.ba .mc-ev i{font-size:.6rem}
+}
 </style>
 </head>
 <body class="no-js">

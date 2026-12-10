@@ -192,56 +192,77 @@ footer a{color:inherit}
   .steps::after{transform:scaleY(1)}
 }
 
-/* Sans / Avec côte à côte, agendas façon Outlook */
-.wrap.wide{width:min(1340px,100% - 40px)}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px);align-items:start}
-.vs-col{display:grid;gap:28px;min-width:0}
-.vs .txt h2{font-size:clamp(1.8rem,2.8vw,2.5rem)}
+/* Sans / Avec : vue mensuelle */
+.wrap.wide{width:min(1360px,100% - 40px)}
+.vs2{display:grid;grid-template-columns:1fr 1.75fr;gap:clamp(24px,3vw,44px);align-items:start}
+.vs-col{display:grid;gap:28px;min-width:0;align-content:start}
+.vs2 .txt h2{font-size:clamp(1.8rem,2.8vw,2.5rem)}
+.vs-a .txt,.vs-b .txt{min-height:300px;align-content:start}
+.b-row{display:grid;grid-template-columns:1fr .78fr;gap:16px;align-items:stretch}
+.mc{display:flex;flex-direction:column}
+.mc .mc-grid{flex:1;grid-auto-rows:1fr}
 .vs-note{margin-top:18px;text-align:center;font-size:.78rem;color:var(--muted)}
 .vs-cta{display:flex;justify-content:center;margin-top:28px}
-.oc-wrap{position:relative;min-width:0}
-.oc{background:#fff;border:1px solid rgba(120,100,240,.16);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden;font-size:.74rem}
-.oc-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#FAFAFE;white-space:nowrap}
-.oc-bar b{font-size:.84rem}
+.oc{background:#fff;border:1px solid rgba(120,100,240,.16);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden;font-size:.74rem;min-width:0}
+.oc-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:#FAFAFE;white-space:nowrap}
+.oc-bar b{font-size:.86rem}
 .oc-ico{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--brand);color:#fff}
 .oc-ico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
 .is-sans .oc-ico{background:#8C88AA}
 .oc-nav{color:var(--muted);letter-spacing:.2em}
-.oc-today{padding:3px 9px;border:1px solid var(--line);border-radius:6px;font-weight:600}
 .oc-month{font-weight:700}
-.oc-view{margin-left:auto;padding:3px 9px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-weight:600}
-.oc-head{display:grid;grid-template-columns:44px repeat(5,1fr);border-bottom:1px solid var(--line)}
-.oc-day{padding:8px 6px;border-left:1px solid var(--line);display:flex;gap:6px;align-items:baseline}
-.oc-day small{color:var(--muted);font-weight:600}
-.oc-day b{font-size:1rem}
-.oc-day.today b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:.82rem}
-.is-sans .oc-day.today b{background:#8C88AA}
-.oc-body{position:relative;display:grid;grid-template-columns:44px 1fr}
-.oc-hrs{position:relative}
-.oc-hrs span{position:absolute;right:6px;transform:translateY(-50%);margin-top:1px;font-size:.62rem;color:var(--muted)}
-.oc-hrs span:first-child{transform:none;margin-top:3px}
-.oc-grid{position:relative;background:
-  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20% 100%,
-  repeating-linear-gradient(180deg,var(--line) 0 1px,transparent 1px 48px),
-  repeating-linear-gradient(180deg,transparent 0 24px,#F1EFFA 24px 25px,transparent 25px 48px)}
-.oc-ev{position:absolute;left:calc(var(--c)*20% + 3px);width:calc(20% - 6px);padding:5px 6px 5px 8px;border-radius:6px;border-left:3px solid;display:grid;align-content:start;gap:1px;overflow:hidden;line-height:1.25}
-.oc-ev b{font-size:.72rem;line-height:1.2;padding-right:14px}
-.oc-ev span{font-size:.63rem;line-height:1.2;opacity:.85}
-.ev-grey{background:#EFEEF5;border-color:#9C98BE;color:#46425F}
-.ev-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
-.ev-bad b{text-decoration:line-through}
-.ev-ok{background:linear-gradient(135deg,#EFEBFF,#E4DDFF);border-color:var(--brand);color:var(--ink);box-shadow:0 8px 18px -12px rgba(75,57,221,.7)}
-.ev-ok b{color:var(--brand)}
-.ev-ok::after{content:"✓";position:absolute;right:4px;top:4px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-size:.55rem;font-weight:800}
-.is-avec .oc-ev{opacity:0;transform:scale(.7) translateY(8px)}
-.in .is-avec .oc-ev{animation:evIn .6s var(--ease) forwards;animation-delay:calc(.5s + var(--i)*1.1s)}
-@keyframes evIn{60%{opacity:1;transform:scale(1.06)}to{opacity:1;transform:none}}
-.in .is-avec .oc-ev::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(118,86,245,.6);animation:ring 1.2s ease-out forwards;animation-delay:calc(.9s + var(--i)*1.1s)}
-@keyframes ring{to{box-shadow:0 0 0 12px rgba(118,86,245,0)}}
-.oc-toast{position:absolute;right:-10px;bottom:-20px;opacity:0;transform:translateY(10px)}
-.in .oc-toast{animation:toast .6s var(--ease) 3.9s forwards,float 6s ease-in-out 4.5s infinite}
-@media (max-width:960px){.vs{grid-template-columns:1fr}.oc-wrap{overflow-x:auto;padding-bottom:28px}.oc{min-width:560px}.oc-toast{right:8px;bottom:0}}
-@media (prefers-reduced-motion:reduce){.is-avec .oc-ev,.oc-toast{opacity:1!important;transform:none!important}}
+.oc-view{padding:3px 9px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-weight:600}
+.oc-count{margin-left:auto;padding:5px 11px;border-radius:99px;background:var(--brand);color:#fff;font-weight:700;font-size:.76rem}
+.oc-count.bad{background:var(--bad-soft);color:var(--bad)}
+.mc-dow{display:grid;grid-template-columns:repeat(5,1fr);padding:10px 10px 4px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mc-dow span{padding-left:6px}
+.mc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 10px 10px}
+.mc-cell{min-height:70px;border-radius:10px;background:var(--bg);padding:6px;display:grid;align-content:start;gap:5px;min-width:0}
+.mc-cell small{font-size:.72rem;font-weight:700;color:var(--ink)}
+.mc-cell.off{background:transparent}.mc-cell.off small{color:#C4C1DB}
+.mc-cell.today small{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff}
+.is-sans .mc-cell.today small{background:#8C88AA}
+.mc-ev{display:block;padding:4px 6px;border-radius:7px;font-size:.62rem;line-height:1.25;font-weight:600;border-left:3px solid;overflow:hidden}
+.mc-ev b{display:block}
+.mc-ev b{font-weight:800}
+.mc-ev.grey{background:#EFEEF5;border-color:#9C98BE;color:#5E5A7C}
+.mc-ev.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.mc-ev.mid{background:#FFF4E0;border-color:#D49A2A;color:#8A5A00}
+.mc-ev.ok{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff;box-shadow:0 8px 16px -10px rgba(75,57,221,.9)}
+.mc-foot{padding:12px 14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);text-align:center}
+.mc-foot b{color:var(--brand)}
+.mc-foot.bad b{color:var(--bad)}
+.pr{display:flex;flex-direction:column}
+.pr-head{padding:13px 16px;border-bottom:1px solid var(--line);background:#FAFAFE;display:grid;gap:1px}
+.pr-head b{font-size:.86rem}
+.pr-head small{color:var(--muted);font-size:.7rem}
+.pr-list{list-style:none;margin:0;padding:6px 10px 10px;display:grid;gap:2px;flex:1;align-content:space-between}
+.pr-list li{display:grid;grid-template-columns:30px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:6px 6px;border-radius:10px}
+.pr-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:.66rem}
+.pr-who{min-width:0;display:grid}
+.pr-who b,.pr-who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-who b{font-size:.76rem}
+.pr-who small{font-size:.66rem;color:var(--muted)}
+.pr-ca{display:grid;gap:4px}
+.pr-num{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.74rem}
+.pr-num em{font-style:normal;font-size:.56rem;font-weight:800;letter-spacing:.06em;padding:2px 5px;border-radius:5px}
+.t-pme{background:var(--ok-soft);color:var(--ok)}
+.t-eti{background:var(--brand-soft);color:var(--brand)}
+.pr-bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.pr-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+/* animation : RDV et prospects apparaissent un par un */
+.is-avec .mc-ev,.pr-list li{opacity:0;transform:translateY(6px) scale(.9)}
+.b-row.in .mc-ev,.b-row.in .pr-list li{animation:evIn .55s var(--ease) forwards;animation-delay:calc(.4s + var(--i)*.45s)}
+.b-row.in .pr-list li{animation-name:liIn}
+.pr-bar i{transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.b-row.in .pr-list li .pr-bar i{animation:barIn .9s var(--ease) forwards;animation-delay:calc(.6s + var(--i)*.45s)}
+.b-row.in .pr-list li:nth-child(1){}
+@keyframes evIn{60%{opacity:1;transform:scale(1.08)}to{opacity:1;transform:none}}
+@keyframes liIn{0%{opacity:0;transform:translateX(14px);background:transparent}40%{opacity:1;transform:none;background:var(--brand-soft)}to{opacity:1;transform:none;background:transparent}}
+@keyframes barIn{to{transform:scaleX(1)}}
+@media (max-width:1180px){.vs2{grid-template-columns:1fr}.vs-a .txt,.vs-b .txt{min-height:0}}
+@media (max-width:760px){.b-row{grid-template-columns:1fr}.oc-nav,.oc-view{display:none}.oc-bar{gap:8px;padding:10px}.mc-grid{gap:4px;padding:4px 6px 8px}.mc-dow{padding:8px 6px 2px}.mc-dow span{padding-left:3px}.mc-cell{min-height:58px;padding:4px}.mc-ev{font-size:.54rem;padding:3px 4px;border-left-width:2px}.mc-cell small{font-size:.64rem}}
+@media (prefers-reduced-motion:reduce){.is-avec .mc-ev,.pr-list li{opacity:1!important;transform:none!important}.pr-bar i{transform:none!important}}
 </style>
 </head>
 <body class="no-js">
@@ -293,8 +314,8 @@ footer a{color:inherit}
 <!-- SANS / AVEC -->
 <section class="sec soft">
   <div class="wrap wide">
-    <div class="vs">
-      <div class="vs-col">
+    <div class="vs2">
+      <div class="vs-col vs-a">
         <div class="txt rv">
           <p class="eyebrow bad">Sans NOVOLENS</p>
           <h2>Vous prospectez le soir. <span class="accent">Votre agenda reste vide.</span></h2>
@@ -304,13 +325,11 @@ footer a{color:inherit}
             <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des contacts qui ne décident de rien</li>
           </ul>
         </div>
-        <div class="oc-wrap rv" aria-hidden="true"><div class="oc is-sans">
-          <div class="oc-bar"><span class="oc-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><b>Agenda</b><span class="oc-nav">‹ ›</span><span class="oc-today">Aujourd'hui</span><span class="oc-month">Décembre 2026</span><span class="oc-view">Semaine de travail</span></div>
-          <div class="oc-head"><div></div><div class="oc-day"><small>Lun</small><b>14</b></div><div class="oc-day today"><small>Mar</small><b>15</b></div><div class="oc-day"><small>Mer</small><b>16</b></div><div class="oc-day"><small>Jeu</small><b>17</b></div><div class="oc-day"><small>Ven</small><b>18</b></div></div>
-          <div class="oc-body" style="height:528px"><div class="oc-hrs"><span style="top:0px">09:00</span><span style="top:48px">10:00</span><span style="top:96px">11:00</span><span style="top:144px">12:00</span><span style="top:192px">13:00</span><span style="top:240px">14:00</span><span style="top:288px">15:00</span><span style="top:336px">16:00</span><span style="top:384px">17:00</span><span style="top:432px">18:00</span><span style="top:480px">19:00</span></div><div class="oc-grid"><div class="oc-ev ev-grey" style="--c:0;top:432px;height:93px;--i:0"><b>Prospection téléphone</b><span>40 appels · 0 décideur</span></div><div class="oc-ev ev-grey" style="--c:1;top:144px;height:69px;--i:1"><b>Relances LinkedIn</b><span>Pendant le déjeuner</span></div><div class="oc-ev ev-bad" style="--c:2;top:48px;height:69px;--i:2"><b>RDV prospect</b><span>Annulé la veille</span></div><div class="oc-ev ev-grey" style="--c:3;top:432px;height:81px;--i:3"><b>Nettoyer le fichier</b><span>Contacts obsolètes</span></div><div class="oc-ev ev-bad" style="--c:4;top:240px;height:69px;--i:4"><b>RDV prospect</b><span>No-show</span></div></div></div>
-        </div></div>
+        <div class="oc mc is-sans rv" aria-hidden="true"><div class="oc-bar"><span class="oc-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><b>Agenda</b><span class="oc-nav">‹ ›</span><span class="oc-month">Décembre 2026</span><span class="oc-view">Mois</span><span class="oc-count bad">0 RDV qualifié</span></div><div class="mc-dow"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span></div><div class="mc-grid"><div class="mc-cell off"><small>30</small></div><div class="mc-cell"><small>1</small><span class="mc-ev grey"><b>Appels</b>18h-20h</span></div><div class="mc-cell"><small>2</small></div><div class="mc-cell"><small>3</small></div><div class="mc-cell"><small>4</small></div><div class="mc-cell"><small>7</small><span class="mc-ev grey"><b>Appels</b>18h-20h</span></div><div class="mc-cell"><small>8</small></div><div class="mc-cell"><small>9</small></div><div class="mc-cell"><small>10</small><span class="mc-ev bad"><b>✕ RDV</b>annulé</span></div><div class="mc-cell"><small>11</small></div><div class="mc-cell"><small>14</small><span class="mc-ev grey"><b>Appels</b>18h-20h</span></div><div class="mc-cell today"><small>15</small></div><div class="mc-cell"><small>16</small><span class="mc-ev bad"><b>✕ Absent</b>no-show</span></div><div class="mc-cell"><small>17</small></div><div class="mc-cell"><small>18</small></div><div class="mc-cell"><small>21</small></div><div class="mc-cell"><small>22</small><span class="mc-ev mid"><b>RDV</b>pas le décideur</span></div><div class="mc-cell"><small>23</small></div><div class="mc-cell"><small>24</small></div><div class="mc-cell"><small>25</small></div><div class="mc-cell"><small>28</small><span class="mc-ev grey"><b>Relances</b>LinkedIn</span></div><div class="mc-cell"><small>29</small></div><div class="mc-cell"><small>30</small></div><div class="mc-cell"><small>31</small></div><div class="mc-cell off"><small>1</small></div></div>
+          <div class="mc-foot bad"><b>≈ 22 h</b> de prospection ce mois · <b>2</b> RDV perdus</div>
+        </div>
       </div>
-      <div class="vs-col">
+      <div class="vs-col vs-b">
         <div class="txt rv">
           <p class="eyebrow">Avec NOVOLENS</p>
           <h2>Vous ouvrez votre agenda. <span class="accent">Les décideurs y sont déjà.</span></h2>
@@ -320,16 +339,18 @@ footer a{color:inherit}
             <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i>Un seul interlocuteur dédié</li>
           </ul>
         </div>
-        <div class="oc-wrap rv" aria-hidden="true"><div class="oc is-avec">
-          <div class="oc-bar"><span class="oc-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><b>Agenda</b><span class="oc-nav">‹ ›</span><span class="oc-today">Aujourd'hui</span><span class="oc-month">Décembre 2026</span><span class="oc-view">Semaine de travail</span></div>
-          <div class="oc-head"><div></div><div class="oc-day"><small>Lun</small><b>14</b></div><div class="oc-day today"><small>Mar</small><b>15</b></div><div class="oc-day"><small>Mer</small><b>16</b></div><div class="oc-day"><small>Jeu</small><b>17</b></div><div class="oc-day"><small>Ven</small><b>18</b></div></div>
-          <div class="oc-body" style="height:528px"><div class="oc-hrs"><span style="top:0px">09:00</span><span style="top:48px">10:00</span><span style="top:96px">11:00</span><span style="top:144px">12:00</span><span style="top:192px">13:00</span><span style="top:240px">14:00</span><span style="top:288px">15:00</span><span style="top:336px">16:00</span><span style="top:384px">17:00</span><span style="top:432px">18:00</span><span style="top:480px">19:00</span></div><div class="oc-grid"><div class="oc-ev ev-ok" style="--c:0;top:48px;height:93px;--i:0"><b>Claire Martin</b><span>Directrice achats</span><span>ETI industrielle · 320 sal.</span></div><div class="oc-ev ev-ok" style="--c:2;top:240px;height:93px;--i:1"><b>Thomas Leroy</b><span>Directeur financier</span><span>Groupe de distribution</span></div><div class="oc-ev ev-ok" style="--c:4;top:72px;height:93px;--i:2"><b>Sophie Bernard</b><span>DSI</span><span>Éditeur SaaS · 80 sal.</span></div></div></div>
-        </div>
-          <div class="note oc-toast"><span class="ic ok"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Compte-rendu reçu · besoin, budget, échéance</div>
+        <div class="b-row rv" aria-hidden="true">
+          <div class="oc mc is-avec"><div class="oc-bar"><span class="oc-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><b>Agenda</b><span class="oc-nav">‹ ›</span><span class="oc-month">Décembre 2026</span><span class="oc-view">Mois</span><span class="oc-count"><span class="js-count">0</span> RDV qualifiés</span></div><div class="mc-dow"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span></div><div class="mc-grid"><div class="mc-cell off"><small>30</small></div><div class="mc-cell"><small>1</small><span class="mc-ev ok" style="--i:0"><b>10:00</b>C. Martin</span></div><div class="mc-cell"><small>2</small></div><div class="mc-cell"><small>3</small><span class="mc-ev ok" style="--i:1"><b>14:30</b>T. Leroy</span></div><div class="mc-cell"><small>4</small></div><div class="mc-cell"><small>7</small><span class="mc-ev ok" style="--i:2"><b>09:30</b>S. Bernard</span></div><div class="mc-cell"><small>8</small></div><div class="mc-cell"><small>9</small><span class="mc-ev ok" style="--i:3"><b>11:00</b>J. Moreau</span></div><div class="mc-cell"><small>10</small></div><div class="mc-cell"><small>11</small><span class="mc-ev ok" style="--i:4"><b>15:00</b>N. Benali</span></div><div class="mc-cell"><small>14</small></div><div class="mc-cell today"><small>15</small><span class="mc-ev ok" style="--i:5"><b>10:30</b>M. Petit</span></div><div class="mc-cell"><small>16</small></div><div class="mc-cell"><small>17</small><span class="mc-ev ok" style="--i:6"><b>14:00</b>C. Roux</span></div><div class="mc-cell"><small>18</small></div><div class="mc-cell"><small>21</small><span class="mc-ev ok" style="--i:7"><b>09:00</b>A. Girard</span></div><div class="mc-cell"><small>22</small></div><div class="mc-cell"><small>23</small><span class="mc-ev ok" style="--i:8"><b>11:30</b>L. Fournier</span></div><div class="mc-cell"><small>24</small></div><div class="mc-cell"><small>25</small></div><div class="mc-cell"><small>28</small><span class="mc-ev ok" style="--i:9"><b>10:00</b>H. Lambert</span></div><div class="mc-cell"><small>29</small></div><div class="mc-cell"><small>30</small><span class="mc-ev ok" style="--i:10"><b>15:30</b>I. Garnier</span></div><div class="mc-cell"><small>31</small></div><div class="mc-cell off"><small>1</small></div></div>
+            <div class="mc-foot"><b>0 h</b> de prospection pour vous · compte-rendu avant chaque RDV</div>
+          </div>
+          <div class="oc pr">
+            <div class="pr-head"><b>Vos prospects en décembre</b><small>PME et ETI · chiffre d'affaires</small></div>
+            <ul class="pr-list"><li style="--i:0"><span class="pr-av">CM</span><span class="pr-who"><b>Claire Martin</b><small>Directrice achats · Industrie</small></span><span class="pr-ca"><span class="pr-num"><em class="t-eti">ETI</em>120 M€</span><span class="pr-bar"><i style="width:74%"></i></span></span></li><li style="--i:1"><span class="pr-av">TL</span><span class="pr-who"><b>Thomas Leroy</b><small>DAF · Distribution</small></span><span class="pr-ca"><span class="pr-num"><em class="t-eti">ETI</em>85 M€</span><span class="pr-bar"><i style="width:62%"></i></span></span></li><li style="--i:2"><span class="pr-av">SB</span><span class="pr-who"><b>Sophie Bernard</b><small>DSI · Logiciel</small></span><span class="pr-ca"><span class="pr-num"><em class="t-pme">PME</em>18 M€</span><span class="pr-bar"><i style="width:29%"></i></span></span></li><li style="--i:3"><span class="pr-av">JM</span><span class="pr-who"><b>Julien Moreau</b><small>Dirigeant · BTP</small></span><span class="pr-ca"><span class="pr-num"><em class="t-pme">PME</em>32 M€</span><span class="pr-bar"><i style="width:38%"></i></span></span></li><li style="--i:4"><span class="pr-av">NB</span><span class="pr-who"><b>Nadia Benali</b><small>DRH · Services</small></span><span class="pr-ca"><span class="pr-num"><em class="t-eti">ETI</em>210 M€</span><span class="pr-bar"><i style="width:98%"></i></span></span></li><li style="--i:5"><span class="pr-av">MP</span><span class="pr-who"><b>Marc Petit</b><small>Dir. commercial · Agroalimentaire</small></span><span class="pr-ca"><span class="pr-num"><em class="t-eti">ETI</em>64 M€</span><span class="pr-bar"><i style="width:54%"></i></span></span></li><li style="--i:6"><span class="pr-av">CR</span><span class="pr-who"><b>Camille Roux</b><small>Dir. achats · Santé</small></span><span class="pr-ca"><span class="pr-num"><em class="t-pme">PME</em>27 M€</span><span class="pr-bar"><i style="width:35%"></i></span></span></li><li style="--i:7"><span class="pr-av">AG</span><span class="pr-who"><b>Antoine Girard</b><small>DSI · Transport</small></span><span class="pr-ca"><span class="pr-num"><em class="t-eti">ETI</em>150 M€</span><span class="pr-bar"><i style="width:83%"></i></span></span></li><li style="--i:8"><span class="pr-av">LF</span><span class="pr-who"><b>Léa Fournier</b><small>DAF · Industrie</small></span><span class="pr-ca"><span class="pr-num"><em class="t-pme">PME</em>41 M€</span><span class="pr-bar"><i style="width:43%"></i></span></span></li><li style="--i:9"><span class="pr-av">HL</span><span class="pr-who"><b>Hugo Lambert</b><small>Dirigeant · Énergie</small></span><span class="pr-ca"><span class="pr-num"><em class="t-eti">ETI</em>95 M€</span><span class="pr-bar"><i style="width:66%"></i></span></span></li><li style="--i:10"><span class="pr-av">IG</span><span class="pr-who"><b>Inès Garnier</b><small>Dir. opérations · Logistique</small></span><span class="pr-ca"><span class="pr-num"><em class="t-pme">PME</em>22 M€</span><span class="pr-bar"><i style="width:32%"></i></span></span></li></ul>
+          </div>
         </div>
       </div>
     </div>
-    <p class="vs-note">Agendas d'exemple, noms fictifs.</p>
+    <p class="vs-note">Exemple illustratif : noms et entreprises fictifs.</p>
     <div class="vs-cta"><a class="btn js-cta" href="#form"><span class="cta-label">Je veux des RDV qualifiés</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
@@ -448,6 +469,14 @@ footer a{color:inherit}
     });
   }, { threshold: .25 });
   document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+
+  /* Compteur de RDV dans l'agenda Avec */
+  var row = document.querySelector(".b-row"), cnt = document.querySelector(".js-count");
+  if (row && cnt) new IntersectionObserver(function (es, o) {
+    if (!es[0].isIntersecting) return; o.disconnect();
+    var n = row.querySelectorAll(".mc-ev").length, k = 0;
+    var t = setInterval(function () { cnt.textContent = ++k; if (k >= n) clearInterval(t); }, 450);
+  }, { threshold: .25 }).observe(row);
 
   /* En-tête + CTA collant mobile (masqué quand le formulaire est visible) */
   var top = document.querySelector(".top"), sticky = document.getElementById("sticky");

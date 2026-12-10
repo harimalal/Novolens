@@ -440,6 +440,18 @@ section[id]{scroll-margin-top:72px}
   .ba .mc-cell{padding:4px}
   .ba .mc-ev b,.ba .mc-ev i{font-size:.6rem}
 }
+
+/* Avec : l'homme revient à droite, plus grand ; agenda et liste à gauche */
+.ba-avec .ba-photo::before{left:calc(86% - 0.84 * var(--h))!important;width:calc(1.78 * var(--h));background-size:100% 100%}
+.ba-avec .ba-photo{-webkit-mask-image:linear-gradient(90deg,transparent 29%,#000 42%);mask-image:linear-gradient(90deg,transparent 29%,#000 42%)}
+@media (min-width:901px){
+  .ba-avec .oc{left:22px;right:auto;width:min(46%,560px)}
+  .ba-avec .ba-list{left:calc(22px + min(46%,560px) + 14px);right:auto;width:min(23%,290px)}
+  .ba-avec .ba-list li{grid-template-columns:30px 1fr auto;gap:8px;padding:6px 8px}
+  .ba-avec .ba-list .av{width:30px;height:30px;font-size:.62rem}
+  .ba-avec .mc-ev b,.ba-avec .mc-ev i{font-size:.66rem}
+}
+@media (max-width:900px){.ba-avec .ba-photo::before{left:calc(80% - 0.84 * var(--h))!important}}
 </style>
 </head>
 <body class="no-js">

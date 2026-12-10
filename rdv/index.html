@@ -191,6 +191,57 @@ footer a{color:inherit}
   .in .bar span,.bar span{width:82%}
   .steps::after{transform:scaleY(1)}
 }
+
+/* Sans / Avec côte à côte, agendas façon Outlook */
+.wrap.wide{width:min(1340px,100% - 40px)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px);align-items:start}
+.vs-col{display:grid;gap:28px;min-width:0}
+.vs .txt h2{font-size:clamp(1.8rem,2.8vw,2.5rem)}
+.vs-note{margin-top:18px;text-align:center;font-size:.78rem;color:var(--muted)}
+.vs-cta{display:flex;justify-content:center;margin-top:28px}
+.oc-wrap{position:relative;min-width:0}
+.oc{background:#fff;border:1px solid rgba(120,100,240,.16);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden;font-size:.74rem}
+.oc-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#FAFAFE;white-space:nowrap}
+.oc-bar b{font-size:.84rem}
+.oc-ico{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--brand);color:#fff}
+.oc-ico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.is-sans .oc-ico{background:#8C88AA}
+.oc-nav{color:var(--muted);letter-spacing:.2em}
+.oc-today{padding:3px 9px;border:1px solid var(--line);border-radius:6px;font-weight:600}
+.oc-month{font-weight:700}
+.oc-view{margin-left:auto;padding:3px 9px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-weight:600}
+.oc-head{display:grid;grid-template-columns:44px repeat(5,1fr);border-bottom:1px solid var(--line)}
+.oc-day{padding:8px 6px;border-left:1px solid var(--line);display:flex;gap:6px;align-items:baseline}
+.oc-day small{color:var(--muted);font-weight:600}
+.oc-day b{font-size:1rem}
+.oc-day.today b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:.82rem}
+.is-sans .oc-day.today b{background:#8C88AA}
+.oc-body{position:relative;display:grid;grid-template-columns:44px 1fr}
+.oc-hrs{position:relative}
+.oc-hrs span{position:absolute;right:6px;transform:translateY(-50%);margin-top:1px;font-size:.62rem;color:var(--muted)}
+.oc-hrs span:first-child{transform:none;margin-top:3px}
+.oc-grid{position:relative;background:
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20% 100%,
+  repeating-linear-gradient(180deg,var(--line) 0 1px,transparent 1px 48px),
+  repeating-linear-gradient(180deg,transparent 0 24px,#F1EFFA 24px 25px,transparent 25px 48px)}
+.oc-ev{position:absolute;left:calc(var(--c)*20% + 3px);width:calc(20% - 6px);padding:5px 6px 5px 8px;border-radius:6px;border-left:3px solid;display:grid;align-content:start;gap:1px;overflow:hidden;line-height:1.25}
+.oc-ev b{font-size:.72rem;line-height:1.2;padding-right:14px}
+.oc-ev span{font-size:.63rem;line-height:1.2;opacity:.85}
+.ev-grey{background:#EFEEF5;border-color:#9C98BE;color:#46425F}
+.ev-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.ev-bad b{text-decoration:line-through}
+.ev-ok{background:linear-gradient(135deg,#EFEBFF,#E4DDFF);border-color:var(--brand);color:var(--ink);box-shadow:0 8px 18px -12px rgba(75,57,221,.7)}
+.ev-ok b{color:var(--brand)}
+.ev-ok::after{content:"✓";position:absolute;right:4px;top:4px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-size:.55rem;font-weight:800}
+.is-avec .oc-ev{opacity:0;transform:scale(.7) translateY(8px)}
+.in .is-avec .oc-ev{animation:evIn .6s var(--ease) forwards;animation-delay:calc(.5s + var(--i)*1.1s)}
+@keyframes evIn{60%{opacity:1;transform:scale(1.06)}to{opacity:1;transform:none}}
+.in .is-avec .oc-ev::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(118,86,245,.6);animation:ring 1.2s ease-out forwards;animation-delay:calc(.9s + var(--i)*1.1s)}
+@keyframes ring{to{box-shadow:0 0 0 12px rgba(118,86,245,0)}}
+.oc-toast{position:absolute;right:-10px;bottom:-20px;opacity:0;transform:translateY(10px)}
+.in .oc-toast{animation:toast .6s var(--ease) 3.9s forwards,float 6s ease-in-out 4.5s infinite}
+@media (max-width:960px){.vs{grid-template-columns:1fr}.oc-wrap{overflow-x:auto;padding-bottom:28px}.oc{min-width:560px}.oc-toast{right:8px;bottom:0}}
+@media (prefers-reduced-motion:reduce){.is-avec .oc-ev,.oc-toast{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body class="no-js">
@@ -239,65 +290,52 @@ footer a{color:inherit}
   </div>
 </section>
 
-<!-- SANS -->
+<!-- SANS / AVEC -->
 <section class="sec soft">
-  <div class="wrap alt">
-    <div class="visual rv" aria-hidden="true">
-      <div class="card">
-        <div class="cal-head">Votre semaine <small>sans NOVOLENS</small></div>
-        <div class="cal">
-          <span class="d">Lun</span><span class="d">Mar</span><span class="d">Mer</span><span class="d">Jeu</span><span class="d">Ven</span>
-          <span class="slot"></span><span class="slot"></span><span class="slot x"></span><span class="slot"></span><span class="slot"></span>
-          <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
-          <span class="slot"></span><span class="slot x"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+  <div class="wrap wide">
+    <div class="vs">
+      <div class="vs-col">
+        <div class="txt rv">
+          <p class="eyebrow bad">Sans NOVOLENS</p>
+          <h2>Vous prospectez le soir. <span class="accent">Votre agenda reste vide.</span></h2>
+          <ul class="pts bad">
+            <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des heures au téléphone au lieu de vendre</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des RDV qui ne viennent pas</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des contacts qui ne décident de rien</li>
+          </ul>
         </div>
-        <div class="meter"><div class="lab"><span>Temps passé à prospecter</span><b>5 h+ / semaine</b></div><div class="bar"><span></span></div></div>
+        <div class="oc-wrap rv" aria-hidden="true"><div class="oc is-sans">
+          <div class="oc-bar"><span class="oc-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><b>Agenda</b><span class="oc-nav">‹ ›</span><span class="oc-today">Aujourd'hui</span><span class="oc-month">Décembre 2026</span><span class="oc-view">Semaine de travail</span></div>
+          <div class="oc-head"><div></div><div class="oc-day"><small>Lun</small><b>14</b></div><div class="oc-day today"><small>Mar</small><b>15</b></div><div class="oc-day"><small>Mer</small><b>16</b></div><div class="oc-day"><small>Jeu</small><b>17</b></div><div class="oc-day"><small>Ven</small><b>18</b></div></div>
+          <div class="oc-body" style="height:528px"><div class="oc-hrs"><span style="top:0px">09:00</span><span style="top:48px">10:00</span><span style="top:96px">11:00</span><span style="top:144px">12:00</span><span style="top:192px">13:00</span><span style="top:240px">14:00</span><span style="top:288px">15:00</span><span style="top:336px">16:00</span><span style="top:384px">17:00</span><span style="top:432px">18:00</span><span style="top:480px">19:00</span></div><div class="oc-grid"><div class="oc-ev ev-grey" style="--c:0;top:432px;height:93px;--i:0"><b>Prospection téléphone</b><span>40 appels · 0 décideur</span></div><div class="oc-ev ev-grey" style="--c:1;top:144px;height:69px;--i:1"><b>Relances LinkedIn</b><span>Pendant le déjeuner</span></div><div class="oc-ev ev-bad" style="--c:2;top:48px;height:69px;--i:2"><b>RDV prospect</b><span>Annulé la veille</span></div><div class="oc-ev ev-grey" style="--c:3;top:432px;height:81px;--i:3"><b>Nettoyer le fichier</b><span>Contacts obsolètes</span></div><div class="oc-ev ev-bad" style="--c:4;top:240px;height:69px;--i:4"><b>RDV prospect</b><span>No-show</span></div></div></div>
+        </div></div>
       </div>
-      <div class="note n1"><span class="ic">✕</span>14 appels, 0 décideur</div>
-      <div class="note n2"><span class="ic">!</span>Relancer la liste… ce soir</div>
-    </div>
-    <div class="txt rv">
-      <p class="eyebrow bad">Sans NOVOLENS</p>
-      <h2>Vous prospectez le soir. <span class="accent">Votre agenda reste vide.</span></h2>
-      <ul class="pts bad">
-        <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des heures au téléphone au lieu de vendre</li>
-        <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des RDV qui ne viennent pas</li>
-        <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des contacts qui ne décident de rien</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- AVEC -->
-<section class="sec">
-  <div class="wrap alt rev">
-    <div class="visual rv" aria-hidden="true">
-      <div class="card">
-        <div class="cal-head">Votre agenda <small>avec NOVOLENS · exemple</small></div>
-        <div class="rdvs">
-          <div class="rdv"><span class="when">MAR<b>10:00</b></span><span class="who"><b>Directeur achats</b><small>ETI industrielle · 320 salariés</small></span><span class="tag"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Qualifié</span></div>
-          <div class="rdv"><span class="when">MER<b>14:30</b></span><span class="who"><b>DAF</b><small>Groupe de distribution · Lyon</small></span><span class="tag"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Qualifié</span></div>
-          <div class="rdv"><span class="when">JEU<b>09:00</b></span><span class="who"><b>DSI</b><small>Éditeur SaaS · 80 salariés</small></span><span class="tag"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Qualifié</span></div>
-          <div class="rdv"><span class="when">VEN<b>11:00</b></span><span class="who"><b>Dirigeant</b><small>PME services B2B · Nantes</small></span><span class="tag"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Qualifié</span></div>
+      <div class="vs-col">
+        <div class="txt rv">
+          <p class="eyebrow">Avec NOVOLENS</p>
+          <h2>Vous ouvrez votre agenda. <span class="accent">Les décideurs y sont déjà.</span></h2>
+          <ul class="pts">
+            <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i><span><b>8 à 12 RDV qualifiés</b> par mois visés</span></li>
+            <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i>Un compte-rendu avant chaque RDV</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i>Un seul interlocuteur dédié</li>
+          </ul>
+        </div>
+        <div class="oc-wrap rv" aria-hidden="true"><div class="oc is-avec">
+          <div class="oc-bar"><span class="oc-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><b>Agenda</b><span class="oc-nav">‹ ›</span><span class="oc-today">Aujourd'hui</span><span class="oc-month">Décembre 2026</span><span class="oc-view">Semaine de travail</span></div>
+          <div class="oc-head"><div></div><div class="oc-day"><small>Lun</small><b>14</b></div><div class="oc-day today"><small>Mar</small><b>15</b></div><div class="oc-day"><small>Mer</small><b>16</b></div><div class="oc-day"><small>Jeu</small><b>17</b></div><div class="oc-day"><small>Ven</small><b>18</b></div></div>
+          <div class="oc-body" style="height:528px"><div class="oc-hrs"><span style="top:0px">09:00</span><span style="top:48px">10:00</span><span style="top:96px">11:00</span><span style="top:144px">12:00</span><span style="top:192px">13:00</span><span style="top:240px">14:00</span><span style="top:288px">15:00</span><span style="top:336px">16:00</span><span style="top:384px">17:00</span><span style="top:432px">18:00</span><span style="top:480px">19:00</span></div><div class="oc-grid"><div class="oc-ev ev-ok" style="--c:0;top:48px;height:93px;--i:0"><b>Claire Martin</b><span>Directrice achats</span><span>ETI industrielle · 320 sal.</span></div><div class="oc-ev ev-ok" style="--c:2;top:240px;height:93px;--i:1"><b>Thomas Leroy</b><span>Directeur financier</span><span>Groupe de distribution</span></div><div class="oc-ev ev-ok" style="--c:4;top:72px;height:93px;--i:2"><b>Sophie Bernard</b><span>DSI</span><span>Éditeur SaaS · 80 sal.</span></div></div></div>
+        </div>
+          <div class="note oc-toast"><span class="ic ok"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Compte-rendu reçu · besoin, budget, échéance</div>
         </div>
       </div>
-      <div class="note n3 toast"><span class="ic ok"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Compte-rendu reçu · besoin, budget, échéance</div>
     </div>
-    <div class="txt rv">
-      <p class="eyebrow">Avec NOVOLENS</p>
-      <h2>Vous ouvrez votre agenda. <span class="accent">Les décideurs y sont déjà.</span></h2>
-      <ul class="pts">
-        <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i><span><b>8 à 12 RDV qualifiés</b> par mois visés</span></li>
-        <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i>Un compte-rendu avant chaque RDV</li>
-        <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i>Un seul interlocuteur dédié</li>
-      </ul>
-      <a class="btn js-cta" href="#form"><span class="cta-label">Je veux des RDV qualifiés</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
+    <p class="vs-note">Agendas d'exemple, noms fictifs.</p>
+    <div class="vs-cta"><a class="btn js-cta" href="#form"><span class="cta-label">Je veux des RDV qualifiés</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
 <!-- PROCESS -->
-<section class="sec soft">
+<section class="sec">
   <div class="wrap alt">
     <div class="visual rv" aria-hidden="true">
       <div class="card">
@@ -318,7 +356,7 @@ footer a{color:inherit}
 </section>
 
 <!-- GARANTIE -->
-<section class="sec">
+<section class="sec soft">
   <div class="wrap alt rev">
     <div class="visual rv" aria-hidden="true">
       <div class="card bill">

@@ -273,7 +273,7 @@ footer a{color:inherit}
 .ba-sans{z-index:2;background:linear-gradient(120deg,#17132f,#241d4d 60%,#17132f);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba-photo{position:absolute;inset:0;overflow:hidden}
 .ba-photo::before{content:"";position:absolute;top:0;height:100%;width:calc(1.78 * var(--h));background-size:100% 100%;background-repeat:no-repeat}
-.ba-sans .ba-photo{filter:grayscale(.55) brightness(.62);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 16%,transparent 38%);mask-image:linear-gradient(90deg,#000 0,#000 16%,transparent 38%)}
+.ba-sans .ba-photo{filter:grayscale(.55);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 16%,transparent 38%);mask-image:linear-gradient(90deg,#000 0,#000 16%,transparent 38%)}
 .ba-sans .ba-photo::before{background-image:url(../img/sans.jpg);left:calc(16% - 0.86 * var(--h))}
 .ba-avec .ba-photo{-webkit-mask-image:linear-gradient(270deg,#000 0,#000 16%,transparent 38%);mask-image:linear-gradient(270deg,#000 0,#000 16%,transparent 38%)}
 .ba-avec .ba-photo::before{background-image:url(../img/avec-homme.jpg);left:calc(86% - 0.84 * var(--h))}
@@ -352,6 +352,12 @@ footer a{color:inherit}
 .ba-list li{background:rgba(139,120,255,.1)}
 .ba-list .av{background:rgba(139,120,255,.22);color:#4B39DD}
 .ba-list li em{color:#4B39DD}
+
+/* Photos en fond, plus discrètes : voile noir (Sans) / voile blanc (Avec) */
+.ba-photo::before{opacity:.8}
+.ba-photo::after{content:"";position:absolute;inset:0}
+.ba-sans .ba-photo::after{background:rgba(8,6,28,.5)}
+.ba-avec .ba-photo::after{background:rgba(255,255,255,.45)}
 </style>
 </head>
 <body class="no-js">

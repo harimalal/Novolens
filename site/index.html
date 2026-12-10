@@ -27,11 +27,11 @@
 <label>Votre objectif *<select name="obj" required><option value="">Sélectionnez un objectif</option><option>Remplir mon agenda de rendez-vous qualifiés</option><option>Ouvrir un nouveau marché</option><option>Tester la prospection externalisée</option><option>Autre</option></select></label>
 <button class="btn block" type="submit">Être recontacté <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="msg" id="msg"></p></form></div></div></section>
 <script>
-var ENDPOINT="";
+var ENDPOINT="/api/lead";
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var f=e.target,ok=true;f.querySelectorAll("[required]").forEach(function(i){var bad=!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value));i.classList.toggle("err",bad);if(bad)ok=false});
 var m=document.getElementById("msg");if(!ok){m.textContent="Merci de compléter les champs en erreur.";return}
 if(!ENDPOINT){m.textContent="Aperçu : formulaire non relié. Les demandes ne sont pas encore envoyées.";return}
-fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(function(){m.textContent="Merci ! Nous revenons vers vous sous 24 h.";f.reset()})});
+m.textContent="Envoi…";var d=Object.fromEntries(new FormData(f));d.page=location.pathname;fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;m.textContent="Merci ! Nous revenons vers vous sous 24 h.";f.reset()}).catch(function(){m.textContent="Envoi impossible. Écrivez-nous : contact@novolens.fr"})});
 </script>
 <footer><div class="wrap"><span>© 2026 NOVOLENS · Prospection B2B externalisée</span><span>contact@novolens.fr</span></div></footer>
 <script>

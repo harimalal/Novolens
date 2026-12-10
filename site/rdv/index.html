@@ -354,6 +354,9 @@ footer a{color:inherit}
   .ba-layer{padding:52px 0 40px}
 }
 @media (prefers-reduced-motion:reduce){.ba .mc-ev.ok{opacity:1!important;transform:none!important}}
+.ba-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-bottom:clamp(28px,4vw,48px)}
+.ba-txt .txt h2{font-size:clamp(1.8rem,2.8vw,2.5rem);max-width:16ch}
+@media (max-width:900px){.ba-txt{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="no-js">
@@ -405,10 +408,25 @@ footer a{color:inherit}
 <!-- SANS / AVEC -->
 <section class="sec soft" id="avant-apres">
   <div class="wrap wide">
-    <div class="head-c rv">
-      <p class="eyebrow">Avant / Après</p>
-      <h2>Le même agenda. <span class="accent">Avec ou sans NOVOLENS.</span></h2>
-      <p class="lead">Faites glisser pour comparer : vos soirées d'appels d'un côté, 2 RDV qualifiés par semaine de l'autre.</p>
+    <div class="ba-txt">
+      <div class="txt rv">
+        <p class="eyebrow bad">Sans NOVOLENS</p>
+        <h2>Vous prospectez le soir. <span class="accent">Votre agenda reste vide.</span></h2>
+        <ul class="pts bad">
+          <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des heures au téléphone au lieu de vendre</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des RDV qui ne viennent pas</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></i>Des contacts qui ne décident de rien</li>
+        </ul>
+      </div>
+      <div class="txt rv">
+        <p class="eyebrow">Avec NOVOLENS</p>
+        <h2>Vous ouvrez votre agenda. <span class="accent">Les décideurs y sont déjà.</span></h2>
+        <ul class="pts">
+          <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i><span><b>8 à 12 RDV qualifiés</b> par mois visés</span></li>
+          <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i>Un compte-rendu avant chaque RDV</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></i>Un seul interlocuteur dédié</li>
+        </ul>
+      </div>
     </div>
     <div class="ba rv" id="ba" style="--p:50%" aria-label="Comparateur avant / après">
       <div class="ba-layer ba-avec">

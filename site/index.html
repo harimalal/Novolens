@@ -23,7 +23,7 @@ nav{display:flex;gap:34px;font-size:14px;font-weight:500}
 .hero .ring{position:absolute;top:0;right:calc(46% - 14px);bottom:0;width:0}
 .hero .gold{position:absolute;right:0;top:0;bottom:0;width:46%;border-bottom-left-radius:260px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:translate(-18px,18px);pointer-events:none}
 .hero .txt{position:relative;z-index:2;max-width:min(600px,52%);padding:80px 0 90px}
-h1{font-size:clamp(40px,4.6vw,64px);line-height:1.04;margin:22px 0 28px}
+h1{font-size:clamp(36px,3.9vw,50px);line-height:1.04;margin:22px 0 28px}
 h1 em{color:var(--gold);font-style:italic}
 .hero p.lead{font-size:20px;max-width:none;color:var(--soft)}
 .hero .cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:38px}
@@ -38,7 +38,7 @@ h2{font-size:clamp(34px,4.2vw,52px);line-height:1.1}
 .step h3{font-size:30px;margin:24px 0 10px}.step p{color:var(--soft);line-height:1.7}
 #agenda{background:var(--sage)}
 #agenda .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;align-items:center}
-#agenda h2{font-size:clamp(30px,3.2vw,40px)}
+#agenda h2{font-size:clamp(30px,3.2vw,40px);color:var(--gold)}
 #agenda .txt>p{margin-top:18px}
 #agenda ul{list-style:none;padding:0;margin:22px 0 28px;font-size:15px;line-height:1.55}
 #agenda li{padding:12px 0;border-top:1px solid #C9D1C8}#agenda li b{display:block}
@@ -57,7 +57,7 @@ h2{font-size:clamp(34px,4.2vw,52px);line-height:1.1}
 .plan{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);padding:30px 26px;position:relative}
 .plan.best{border:2px solid var(--ink);box-shadow:0 30px 50px -34px rgba(16,36,29,.55);border-top:4px solid var(--gold)}
 .tag{position:absolute;top:-15px;left:22px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px}
-.plan h3{font-size:30px}.plan .who{color:var(--soft);font-size:15px;margin-top:6px;line-height:1.5;min-height:68px}
+.plan h3{font-size:30px;color:var(--gold)}.plan .who{color:var(--soft);font-size:15px;margin-top:6px;line-height:1.5;min-height:68px}
 .price{margin-top:18px;font-size:14px}.price b{font-size:40px;margin-right:4px}
 .inc{font-weight:600;font-size:14px;margin-top:16px}.plan .note{font-size:13px;color:var(--soft);margin:-10px 0 18px}.promise{font-weight:600;margin-top:10px;line-height:1.45}
 .plan ul{list-style:none;padding:0;margin:8px 0 24px;font-size:15px;line-height:1.4}
@@ -120,13 +120,14 @@ footer{padding:28px 0;font-size:13px;color:var(--soft)}
 .faq details[open] summary::after{content:"–"}.faq details p{padding:0 40px 24px 0;color:var(--soft)}
 @media (max-width:900px){.faq summary{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.ev{animation:none}}
+@media (max-width:900px){h1{font-size:clamp(23px,7.6vw,42px)}}
 </style></head><body>
 <header><div class="wrap"><div class="logo">NOVOLENS</div><nav><a href="#constat">Constat</a><a href="#methode">Méthode</a><a href="#offres">Offres</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Échanger 15 minutes</a></div></header>
 
 <div class="hero"><div class="photo" role="img" aria-label="Équipe de direction en réunion dans un salon vitré"></div><div class="gold"></div>
-<div class="wrap" style="width:100%"><div class="txt"><div class="eyebrow">Prospection B2B</div><h1>Des rendez-vous qualifiés <em>directement dans vos agendas.</em></h1><p class="lead">Nous prospectons vos décideurs B2B.<br>Vous vous concentrez sur la vente.</p><div class="cta"><a class="btn" href="#contact">Échanger 15 minutes</a><a class="ghost" href="#offres">Voir les offres</a></div></div></div></div>
+<div class="wrap" style="width:100%"><div class="txt"><div class="eyebrow">Prospection B2B</div><h1><span style="white-space:nowrap">Des rendez-vous qualifiés</span> <em>directement dans vos agendas.</em></h1><p class="lead">Nous prospectons vos décideurs B2B.<br>Vous vous concentrez sur la vente.</p><div class="cta"><a class="btn" href="#contact">Échanger 15 minutes</a><a class="ghost" href="#offres">Voir les offres</a></div></div></div></div>
 
-<section id="constat"><div class="wrap center"><div class="eyebrow">Votre situation</div><h2 style="margin-top:14px">Pourquoi externaliser votre prospection ?<br><em class="aside">(et vous le savez)</em></h2><p class="intro">Ce que disent les équipes commerciales, et ce que pensent les décideurs que vous voulez convaincre.</p>
+<section id="constat"><div class="wrap center"><div class="eyebrow">Votre situation</div><h2 style="margin-top:14px">Pourquoi votre prospection reste inefficace…<br><em class="aside">(et vous le savez sûrement)</em></h2><p class="intro">Ce que disent les équipes commerciales, et ce que pensent les décideurs que vous voulez convaincre.</p>
 <div class="kpis">
 <div class="kpi"><h3>Pas le temps de vendre</h3><div class="n">40<small>%</small></div><p>de la semaine seulement est consacrée à vendre.</p><span class="src">Salesforce, State of Sales 2026 · 4 050 commerciaux dans 22 pays</span></div>
 <div class="kpi"><h3>Trop d’administratif</h3><div class="n">9<small>%</small></div><p>de la semaine pour saisir les données, et autant en tâches administratives.</p><span class="src">Salesforce, State of Sales 2026</span></div>
@@ -141,7 +142,7 @@ footer{padding:28px 0;font-size:13px;color:var(--soft)}
 </div>
 </div></section>
 
-<section id="methode"><div class="wrap center"><div class="eyebrow">Notre méthode</div><h2 style="margin-top:14px">Une méthode simple, en 3 étapes.</h2><p class="intro">Un processus éprouvé pour générer des rendez-vous qualifiés avec vos décideurs.</p>
+<section id="methode"><div class="wrap center"><div class="eyebrow">Notre méthode</div><h2 style="margin-top:14px">Une méthode simple et efficace, en 3 étapes.</h2><p class="intro">Un processus éprouvé pour générer des rendez-vous qualifiés avec vos décideurs.</p>
 <div class="steps" style="text-align:left">
 <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10241D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>1. Ciblage</h3><p>Définition de vos clients idéaux : secteurs, profils et priorités.</p></div>
 <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10241D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10.7 21 3 13.3 3 5a2 2 0 0 1 2-2z"/></svg></div><h3>2. Prospection</h3><p>Approche multicanale : téléphone, LinkedIn et e-mail.</p></div>

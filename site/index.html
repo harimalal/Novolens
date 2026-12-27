@@ -24,7 +24,7 @@ nav{display:flex;gap:34px;font-size:14px;font-weight:500}
 .hero .gold{position:absolute;right:0;top:0;bottom:0;width:46%;border-bottom-left-radius:260px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:translate(-18px,18px);pointer-events:none}
 .hero .txt{position:relative;z-index:2;max-width:min(600px,52%);padding:80px 0 90px}
 h1{font-size:clamp(36px,3.9vw,50px);line-height:1.04;margin:22px 0 28px}
-h1 em{color:var(--gold);font-style:italic}
+h1 em{color:var(--gold);font-style:italic;display:block;white-space:nowrap;font-size:.82em;margin-top:6px}
 .hero p.lead{font-size:20px;max-width:none;color:var(--soft)}
 .hero .cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:38px}
 .hero .cta a.ghost{font-weight:600;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:2px}
@@ -38,7 +38,7 @@ h2{font-size:clamp(34px,4.2vw,52px);line-height:1.1}
 .step h3{font-size:30px;margin:24px 0 10px}.step p{color:var(--soft);line-height:1.7}
 #agenda{background:var(--sage)}
 #agenda .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;align-items:center}
-#agenda h2{font-size:clamp(30px,3.2vw,40px);color:var(--gold)}
+#agenda h2{font-size:clamp(21px,2.5vw,31px);color:var(--gold)}#agenda h2 span{display:block;white-space:nowrap}#agenda h2 .k{color:var(--ink)}
 #agenda .txt>p{margin-top:18px}
 #agenda ul{list-style:none;padding:0;margin:22px 0 28px;font-size:15px;line-height:1.55}
 #agenda li{padding:12px 0;border-top:1px solid #C9D1C8}#agenda li b{display:block}
@@ -121,6 +121,7 @@ footer{padding:28px 0;font-size:13px;color:var(--soft)}
 @media (max-width:900px){.faq summary{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.ev{animation:none}}
 @media (max-width:900px){h1{font-size:clamp(23px,7.6vw,42px)}}
+@media (max-width:900px){#agenda h2{font-size:clamp(23px,7.4vw,40px)}}
 </style></head><body>
 <header><div class="wrap"><div class="logo">NOVOLENS</div><nav><a href="#constat">Constat</a><a href="#methode">Méthode</a><a href="#offres">Offres</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Échanger 15 minutes</a></div></header>
 
@@ -149,7 +150,7 @@ footer{padding:28px 0;font-size:13px;color:var(--soft)}
 <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10241D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3>3. Rendez-vous</h3><p>Qualification des échanges et compte-rendu détaillé pour vos équipes.</p></div>
 </div></div></section>
 
-<section id="agenda"><div class="wrap"><div class="txt"><h2>Votre mois se remplit, un <span style="white-space:nowrap">rendez-vous</span> à la fois.</h2><p>Pendant que vos équipes vendent, nous appelons vos décideurs et posons les rendez-vous dans votre agenda.</p><ul><li><b>Qualifiés avant d’être posés.</b> Le bon interlocuteur, avec un vrai sujet à traiter.</li><li><b>Visibles chaque jour.</b> Vous suivez les appels et les rendez-vous dans un tableau partagé.</li><li><b>Ajustés avec vous.</b> Vous écoutez les appels, vos retours améliorent le discours.</li></ul><a class="btn" href="#contact">Échanger 15 minutes</a></div>
+<section id="agenda"><div class="wrap"><div class="txt"><h2><span>Votre mois se remplit,</span><span class="k">un rendez-vous à la fois.</span></h2><p>Pendant que vos équipes vendent, nous appelons vos décideurs et posons les rendez-vous dans votre agenda.</p><ul><li><b>Qualifiés avant d’être posés.</b> Le bon interlocuteur, avec un vrai sujet à traiter.</li><li><b>Visibles chaque jour.</b> Vous suivez les appels et les rendez-vous dans un tableau partagé.</li><li><b>Ajustés avec vous.</b> Vous écoutez les appels, vos retours améliorent le discours.</li></ul><a class="btn" href="#contact">Échanger 15 minutes</a></div>
 <div class="cal"><div class="month"><b>Janvier</b><span>Rendez-vous posés</span></div><div class="grid"><div class="dh">Lun</div><div class="dh">Mar</div><div class="dh">Mer</div><div class="dh">Jeu</div><div class="dh">Ven</div>
 <div class="day"><i>4</i></div><div class="day"><i>5</i></div><div class="day"><i>6</i><div class="ev dk" style="animation-name:m0"><span>9 h</span><b>Claire Fontaine</b><em>Directrice Achats · Maillard Industries</em></div></div><div class="day"><i>7</i></div><div class="day"><i>8</i><div class="ev" style="animation-name:m1"><span>14 h</span><b>Julien Marchand</b><em>DAF · Groupe Valtech</em></div></div>
 <div class="day"><i>11</i></div><div class="day"><i>12</i></div><div class="day"><i>13</i><div class="ev" style="animation-name:m2"><span>11 h</span><b>Sophie Delmas</b><em>Directrice générale · Atelier Rivoire</em></div></div><div class="day"><i>14</i></div><div class="day"><i>15</i><div class="ev dk" style="animation-name:m3"><span>10 h</span><b>Marc Lefèvre</b><em>DSI · Transalp Logistique</em></div></div>
